@@ -41,7 +41,8 @@ This repo holds Krista Mashore Coaching's student portal pages. Each program get
 - All 13 videos are in (2026-12-01). Only The Cycle has none yet: Logan hasn't sent one, so ask whether that tile stays.
 - Each step has an `about` note (objective, plain text, budget/timing tags) shown above its video list. The wording and numbers come from the TeamOS checklist.
 - The step order and weeks follow TeamOS `Projects/Ad-Strategy/Recommended-Ad-Strategy-Checklist.html`.
-- Then set `setupMode: false`, and paste the embed code into GHL.
+- `setupMode` is `false` (2026-12-01), so The Cycle stays hidden until its video is added. Then it shows on its own, with its arrow.
+- Logan is pasting the embed code into GHL.
 
 ## Working rules
 
