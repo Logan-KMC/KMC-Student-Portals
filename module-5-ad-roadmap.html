@@ -483,29 +483,32 @@
     //     { title:"How to post your video", url:"https://vimeo.com/123456789" }
     //   ]
     // Works with YouTube, Vimeo, Loom, and direct .mp4 / .webm / .mov files.
+    // Voomly videos: instead of url, use voomly:"<the data-id from Voomly's embed code>"
+    // and ratio:<the data-ratio number>, like { title:"...", voomly:"AbC123...", ratio: 1.777778 }.
+    // A video with no link yet (url:"" and no voomly) is simply left out of the list.
     tiles: [
-      { icon: "gear",   step: "Start here", label: "Facebook Setup", blurb: "Page, ad account and tools", type: "videos", videos: [
-          { title: "Your Facebook Business Page",      url: "" },
-          { title: "Meta Business Suite and Ads Manager", url: "" },
-          { title: "Your Ad Account",                  url: "" },
-          { title: "Posting in Meta Business Suite",   url: "" }
+      { icon: "gear",   step: "Start here", label: "Facebook Setup", blurb: "Business page and settings", type: "videos", videos: [
+          { title: "Creating a Facebook Business Page",                 voomly: "HLYIUkqLX8_N2lnXGwhntEKMDIRKZ4jfRs8ocgx7ONo2KrFnX", ratio: 1.777778 },
+          { title: "Business Manager Setup and Two-Factor Authentication", voomly: "qRnZsATBh0jMjQ-3igtgT9QEDxs10tabh1Y5HTDK0M5xWDN9J", ratio: 1.777778 },
+          { title: "How to Post Your Videos",                           voomly: "x6cIEo4nGTp6nFUkL3EHJkcWZTAQjpwgv3ctWTZQNuCCKm12U", ratio: 1.685185 }
         ] },
       { icon: "eye",   step: "Step 1 · Weeks 1–4", label: "Reach Ads",      blurb: "Get known in your area",        type: "videos", videos: [
-          { title: "Reach Ads",            url: "" },
-          { title: "Duplicate a Campaign", url: "" },
-          { title: "Listing Ads (optional)", url: "" }
+          { title: "How to Run a Reach Ad",  voomly: "07oSaAYsb51zMXliZjxJhsjmJHxuHXDTmC4yGSUHNMa8B34Id", ratio: 1.685185 },
+          { title: "Running Listing Ads",    voomly: "w5vTeMuER1jewRNWnhMg-RnE-AHJ0C1GURZZTBpxIfbauzFAD", ratio: 1.777778 }
         ] },
       { icon: "heart",  step: "Step 2 · Weeks 5–6", label: "Engagement Ads", blurb: "Views, likes and comments",     type: "videos", videos: [
-          { title: "Engagement Ads: Video Views and Post Engagement", url: "" }
+          { title: "How to Run Engagement Video Views Ads", voomly: "QAvZw5SFNNaA2FfEEA0-vo_UBd8HEjnuEIGUTAEe8P6LbWlgT", ratio: 1.683333 },
+          { title: "How to Run Engagement Post Engagement Ads", voomly: "OLXS3u_Y3YOUAAVGX95sW8OHUReBjjs8QxLuGRUZBN6DFTgVf", ratio: 1.683333 }
         ] },
       { icon: "target", step: "Step 3 · Weeks 7–8", label: "Retargeting Ads", blurb: "Reach people who watched",     type: "videos", videos: [
-          { title: "Retargeting Ads and Your Audiences", url: "" }
+          { title: "Creating Your Audiences", voomly: "6kBP2t9ERhcG6OVIQiFqCldzYARJtDDq7xdpaRIsEOaHDHVrb", ratio: 1.683333 },
+          { title: "Retargeting Ads",         voomly: "HsLDqUNcHts3IxBYYywUvqshKEQaF1S0qUBGWnoAA_lfIWEQo", ratio: 1.683333 }
         ] },
       { icon: "cursor", step: "Step 4 · Ready to promote", label: "Traffic & Lead Ads", blurb: "Clicks and new leads", type: "videos", videos: [
-          { title: "Meta Pixel Setup",  url: "" },
-          { title: "Micro-Budget Test", url: "" },
-          { title: "Traffic Ads",       url: "" },
-          { title: "Lead Ads",          url: "" }
+          { title: "Pixel Setup",     voomly: "aeuDNpYPBFhTB118ziVwXvtiCXmmIFZNUW41L64M-zIMLGFES", ratio: 1.777778 },
+          { title: "Micro Budgeting", url: "" },
+          { title: "Traffic Ads",     voomly: "UnwvSeFMazJ1Gl8sGFH8Tq5_M05moEi1RWMLTTPpXLLZFwtdT", ratio: 1.777778 },
+          { title: "Lead Ads",        voomly: "wgyMNTiLcUPVJywzNkRcgoBHDd50cX52lx8vaWw4UJb4cyIhe", ratio: 1.777778 }
         ] },
       { icon: "cycle",  step: "Step 5 · Week 9 on", label: "The Cycle",      blurb: "Your monthly ad rhythm",        type: "videos", videos: [
           { title: "The Cycle", url: "" }
@@ -588,7 +591,9 @@
     var list = (t && t.videos) || [];
     for (i = 0; i < list.length; i++) {
       v = list[i];
-      if (v && safeUrl(v.url)) { out.push({ title: String(v.title || "Video " + (out.length + 1)), url: safeUrl(v.url) }); }
+      if (v && /^[\w-]{10,}$/.test(String(v.voomly || ""))) {
+        out.push({ title: String(v.title || "Video " + (out.length + 1)), voomly: String(v.voomly), ratio: parseFloat(v.ratio) > 0 ? parseFloat(v.ratio) : 16 / 9 });
+      } else if (v && safeUrl(v.url)) { out.push({ title: String(v.title || "Video " + (out.length + 1)), url: safeUrl(v.url) }); }
     }
     return out;
   }
@@ -752,6 +757,13 @@
         b.classList.add("is-playing");
         var box = body.querySelector(".kmc-player");
         box.innerHTML = "";               // removes any old player, which stops it
+        if (v.voomly) {
+          // Voomly brings its own player and sizing, so it skips the 16:9 box.
+          box.innerHTML = '<div class="voomly-embed kmc-voomly" data-id="' + esc(v.voomly) + '" data-ratio="' + v.ratio + '" data-type="v" data-skin-color="#008EFF" data-shadow=""' +
+            ' style="width:100%;aspect-ratio:' + v.ratio + ' / 1;background:linear-gradient(45deg,#8e96a4 0%,#c9d0de 100%);border-radius:10px;"></div>';
+          startVoomly();
+          return;
+        }
         var info = videoInfo(v.url);
         if (!info) { return; }
         var wrap = document.createElement("div");
