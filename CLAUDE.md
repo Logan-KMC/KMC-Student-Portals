@@ -38,7 +38,8 @@ This repo holds Krista Mashore Coaching's student portal pages. Each program get
 ## Module 5 portal: open items (as of 2026-11-24)
 
 - Videos are Voomly: each list item takes `voomly: "<data-id>"` and `ratio: <data-ratio>` from Voomly's embed code (added 2026-12-01; this file only).
-- All videos are in (2026-12-01) except two still `""`: Micro Budgeting (Traffic & Lead step) and The Cycle. Logan hasn't sent a Cycle video, so ask whether that tile stays.
+- All 13 videos are in (2026-12-01). Only The Cycle has none yet: Logan hasn't sent one, so ask whether that tile stays.
+- Each step has an `about` note (objective, plain text, budget/timing tags) shown above its video list. The wording and numbers come from the TeamOS checklist.
 - The step order and weeks follow TeamOS `Projects/Ad-Strategy/Recommended-Ad-Strategy-Checklist.html`.
 - Then set `setupMode: false`, and paste the embed code into GHL.
 
