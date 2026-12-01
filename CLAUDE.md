@@ -16,6 +16,8 @@ This repo holds Krista Mashore Coaching's student portal pages. Each program get
 |---|---|
 | `37-day-success-plan.html` | The 37-Day Success Plan portal (first one, built 2026-11-19). This is the master copy. |
 | `37-day-success-plan-EMBED.html` | Its GHL embed code (iframe + resize listener). |
+| `module-5-ad-roadmap.html` | The Module 5 (Facebook ads) portal: a "Start here" Facebook Setup step, then the 5 steps of the Recommended Ad Strategy, with arrows between them (`flow: true`), each opening its tutorial videos. Built 2026-11-24 from the master copy; it adds `flow`, tile `step` lines and 6 icons. Asked-for exception to the brand: Facebook blue (#0866FF) on navy, a tech grid header and Geist Mono labels. The theme lives in this file only. |
+| `module-5-ad-roadmap-EMBED.html` | Its GHL embed code (iframe id `kmc-portal-module-5`). |
 | `ghl-course-custom-js.js` | The course Custom JS that resizes the portal inside course lessons. Works for every portal. |
 
 ## How a portal page works
@@ -32,6 +34,12 @@ This repo holds Krista Mashore Coaching's student portal pages. Each program get
 - **Tutorials** tile: waiting on the video links, or a decision to hide it.
 - Then set `setupMode: false`.
 - Live in GHL as a course lesson, with the menu hidden. The course CSS + JS from `GHL-SETUP.md` are in place.
+
+## Module 5 portal: open items (as of 2026-11-24)
+
+- Every tutorial video `url` is `""`: waiting on the links from Logan. The titles come from the guides in TeamOS `Projects/Ad-Strategy/Guides/` and can be renamed to match the real videos.
+- The step order and weeks follow TeamOS `Projects/Ad-Strategy/Recommended-Ad-Strategy-Checklist.html`.
+- Then set `setupMode: false`, and paste the embed code into GHL.
 
 ## Working rules
 

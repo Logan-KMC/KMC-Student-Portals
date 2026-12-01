@@ -5,6 +5,7 @@ One portal page per program, served by GitHub Pages and embedded in GoHighLevel.
 | Program | Live page | GHL embed code |
 |---|---|---|
 | 37-Day Success Plan | https://logan-kmc.github.io/KMC-Student-Portals/37-day-success-plan.html | `37-day-success-plan-EMBED.html` |
+| Module 5: Facebook Ads roadmap | https://logan-kmc.github.io/KMC-Student-Portals/module-5-ad-roadmap.html | `module-5-ad-roadmap-EMBED.html` |
 
 **Full tested GHL recipe (Funnel pages and course lessons, with every code to paste): see `GHL-SETUP.md`.**
 
@@ -33,6 +34,8 @@ Tile types:
 | `embed` | Dropdown with any web page inside |
 | `voomly` | Dropdown that plays one Voomly video. `url` is the share link; `ratio` comes from Voomly's embed code. |
 | `videos` | Dropdown list of YouTube, Vimeo, Loom or .mp4 videos that play in place |
+
+Two extras used by the Module 5 portal: `flow: true` in the settings puts an arrow between each tile so they read as steps in order (one row on a laptop, a column with down arrows on a phone), and a tile can have a `step` line above its name, like `"Step 1 · Weeks 1–4"`.
 
 A `link` tile can also have a `notice`: the tile then opens a dropdown with a message to read first (a title, a list of lines and a closing note), and a pink button that opens the link. The 37-Day "Submit My Video" tile uses this for the recording requirements.
 
