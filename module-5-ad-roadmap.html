@@ -437,6 +437,127 @@
   #kmc-hub .kmc-tile:hover, #kmc-hub .kmc-tile:focus-visible, #kmc-hub .kmc-btn:hover,
   #kmc-hub .kmc-tile:hover .kmc-icon, #kmc-hub a.kmc-tile:hover .kmc-cue { transform: none; }
 }
+
+/* ===== Extra fun: glossy 3D icons, sparkles, bounce, tilt ===== */
+#kmc-hub .kmc-tile[data-tone="fb"]     { --c1: #6FB2FF; --c2: #1877F2; --c3: #0B54C0; --c4: #073A8A; --glow: rgba(24,119,242,.45); }
+#kmc-hub .kmc-tile[data-tone="sky"]    { --c1: #8FDCFF; --c2: #2FA3F5; --c3: #0E74C2; --c4: #0A5190; --glow: rgba(47,163,245,.45); }
+#kmc-hub .kmc-tile[data-tone="indigo"] { --c1: #A5B2FF; --c2: #5566F2; --c3: #3341BE; --c4: #222C8A; --glow: rgba(85,102,242,.45); }
+#kmc-hub .kmc-tile:not(.is-needed) .kmc-icon,
+#kmc-hub .kmc-tile.is-open .kmc-icon {
+  position: relative; overflow: hidden;
+  width: 64px; height: 64px; border-radius: 19px; color: #fff;
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 45%),
+    linear-gradient(155deg, var(--c1, #6FB2FF) 0%, var(--c2, #1877F2) 48%, var(--c3, #0B54C0) 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.55), inset 0 -4px 6px rgba(0,0,0,.22),
+    0 1px 0 var(--c3, #0B54C0), 0 2px 0 var(--c3, #0B54C0), 0 3px 0 var(--c4, #073A8A),
+    0 4px 0 var(--c4, #073A8A), 0 5px 0 var(--c4, #073A8A),
+    0 14px 18px -6px rgba(7,22,52,.5);
+  transform: translate(var(--px, 0), var(--py, 0));
+  transition: transform .18s ease-out, box-shadow .25s ease;
+  animation: kmc-float 4.5s ease-in-out infinite; animation-delay: calc(var(--d, 0) * -0.7s);
+}
+#kmc-hub .kmc-icon svg {
+  width: 30px; height: 30px; stroke-width: 2;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.22)) drop-shadow(0 0 6px rgba(255,255,255,.25));
+}
+@keyframes kmc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+/* A shine that sweeps across each icon now and then */
+#kmc-hub .kmc-tile:not(.is-needed) .kmc-icon::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.65) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-18deg);
+  animation: kmc-shine 5s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 0.8s + 1s);
+}
+@keyframes kmc-shine { 0%, 70% { left: -60%; } 90%, 100% { left: 130%; } }
+#kmc-hub .kmc-tile.is-needed .kmc-icon { filter: grayscale(1) opacity(.55); }
+
+/* Steps and arrows bounce in, one after another */
+#kmc-hub .kmc-tile { animation: kmc-pop .7s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: calc(var(--d, 0) * 110ms + 120ms); }
+#kmc-hub .kmc-arrow { animation: kmc-pop .6s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: .7s; }
+@keyframes kmc-pop { from { opacity: 0; scale: .8; translate: 0 20px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+
+/* The card leans toward the mouse, with a soft blue light where the mouse is */
+#kmc-hub .kmc-tile:not(.is-needed) {
+  transform: perspective(800px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
+  transition: transform .18s ease-out, border-color .2s ease, background .25s ease, color .25s ease, box-shadow .2s ease;
+}
+#kmc-hub .kmc-tile:not(.is-needed):hover, #kmc-hub .kmc-tile:not(.is-needed):focus-visible {
+  transform: perspective(800px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-6px);
+  box-shadow: 0 0 0 2px rgba(8,102,255,.25), 0 0 30px -6px var(--glow, rgba(24,119,242,.45)), 0 26px 38px -18px rgba(7,22,52,.5);
+}
+#kmc-hub .kmc-tile:not(.is-needed)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
+  background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 0%), var(--glow, rgba(24,119,242,.3)), transparent 60%);
+  transition: opacity .25s ease;
+}
+#kmc-hub .kmc-tile:not(.is-needed):hover::after { opacity: .45; }
+#kmc-hub .kmc-icon, #kmc-hub .kmc-step, #kmc-hub .kmc-label, #kmc-hub .kmc-blurb, #kmc-hub .kmc-cue, #kmc-hub .kmc-chip { position: relative; z-index: 1; }
+#kmc-hub .kmc-cue { position: absolute; }
+/* Hover: the icon pops with a jelly wiggle */
+#kmc-hub .kmc-tile:not(.is-needed):hover .kmc-icon, #kmc-hub .kmc-tile:not(.is-needed):focus-visible .kmc-icon {
+  transform: translate(var(--px, 0), calc(var(--py, 0px) - 4px)) scale(1.08) rotate(-4deg);
+  animation: kmc-jelly .7s ease both;
+}
+@keyframes kmc-jelly {
+  0% { scale: 1 1; } 25% { scale: 1.16 .86; } 45% { scale: .9 1.12; } 65% { scale: 1.06 .95; } 82% { scale: .98 1.03; } 100% { scale: 1 1; }
+}
+/* Sparkles that twinkle around the icon on hover */
+#kmc-hub .kmc-sparks { position: absolute; left: 16px; top: 18px; width: 64px; height: 64px; z-index: 2; pointer-events: none; }
+#kmc-hub .kmc-sparks i {
+  position: absolute; width: 13px; height: 13px; opacity: 0; scale: 0;
+  background: var(--c1, #6FB2FF);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+#kmc-hub .kmc-sparks i:nth-child(1) { left: -12px; top: 2px; }
+#kmc-hub .kmc-sparks i:nth-child(2) { right: -16px; top: -8px; width: 17px; height: 17px; background: #FFD54A; }
+#kmc-hub .kmc-sparks i:nth-child(3) { right: -12px; bottom: 4px; width: 10px; height: 10px; background: #fff; }
+#kmc-hub .kmc-sparks i:nth-child(4) { left: -6px; bottom: -8px; width: 11px; height: 11px; background: #FFD54A; }
+#kmc-hub .kmc-tile:not(.is-needed):hover .kmc-sparks i, #kmc-hub .kmc-tile:not(.is-needed):focus-visible .kmc-sparks i { animation: kmc-twinkle 1.2s ease-in-out infinite; }
+#kmc-hub .kmc-tile:hover .kmc-sparks i:nth-child(2) { animation-delay: .15s; }
+#kmc-hub .kmc-tile:hover .kmc-sparks i:nth-child(3) { animation-delay: .35s; }
+#kmc-hub .kmc-tile:hover .kmc-sparks i:nth-child(4) { animation-delay: .55s; }
+@keyframes kmc-twinkle { 0% { opacity: 0; scale: 0; rotate: 0deg; } 40% { opacity: 1; scale: 1.1; } 70% { opacity: 1; scale: .8; rotate: 45deg; } 100% { opacity: 0; scale: 0; rotate: 90deg; } }
+
+/* Glossy 3D arrows that keep nudging forward */
+#kmc-hub .kmc-arrow {
+  --nudge: 4px 0;
+  width: 34px; height: 34px;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 35%),
+    linear-gradient(160deg, #6FB2FF 0%, #1877F2 55%, #0B54C0 100%);
+  box-shadow: inset 0 -3px 5px rgba(0,0,0,.25), 0 2px 0 #0B54C0, 0 3px 0 #073A8A, 0 0 0 5px rgba(8,102,255,.12), 0 8px 16px -4px rgba(8,102,255,.6);
+}
+#kmc-hub .kmc-arrow svg { animation: kmc-nudge 1.6s ease-in-out infinite; }
+@keyframes kmc-nudge { 0%, 100% { translate: 0 0; } 50% { translate: var(--nudge); } }
+
+/* Header: glossy blue bubbles drifting about */
+#kmc-hub .kmc-orb {
+  position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 22%), radial-gradient(circle at 50% 50%, var(--o1) 0%, var(--o2) 70%);
+  box-shadow: inset -8px -10px 18px rgba(0,0,0,.3), 0 14px 30px -10px rgba(0,0,0,.5);
+  animation: kmc-drift 9s ease-in-out infinite;
+}
+#kmc-hub .kmc-orb.o1 { --o1: #6FB2FF; --o2: #0B3A8F; width: 96px; height: 96px; right: 22%; top: 12%; }
+#kmc-hub .kmc-orb.o2 { --o1: #A5B2FF; --o2: #222C8A; width: 52px; height: 52px; right: 34%; bottom: 14%; animation-duration: 7s; animation-delay: -2s; }
+#kmc-hub .kmc-orb.o3 { --o1: #8FDCFF; --o2: #0A5190; width: 34px; height: 34px; right: 5%; bottom: 10%; animation-duration: 6s; animation-delay: -4s; }
+@keyframes kmc-drift { 0%, 100% { translate: 0 0; } 33% { translate: -10px -12px; } 66% { translate: 8px 6px; } }
+
+@media (max-width: 900px) {
+  #kmc-hub .kmc-grid.is-flow .kmc-tile { grid-template-columns: 58px minmax(0, 1fr); }
+  #kmc-hub .kmc-tile:not(.is-needed) .kmc-icon, #kmc-hub .kmc-tile.is-open .kmc-icon { width: 58px; height: 58px; border-radius: 17px; }
+  #kmc-hub .kmc-icon svg { width: 27px; height: 27px; }
+  #kmc-hub .kmc-sparks { left: 16px; top: 50%; width: 58px; height: 58px; margin-top: -29px; }
+}
+@media (max-width: 600px) {
+  #kmc-hub .kmc-orb { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kmc-hub .kmc-tile, #kmc-hub .kmc-arrow, #kmc-hub .kmc-arrow svg, #kmc-hub .kmc-icon, #kmc-hub .kmc-icon::after,
+  #kmc-hub .kmc-orb, #kmc-hub .kmc-tile:hover .kmc-icon, #kmc-hub .kmc-tile:hover .kmc-sparks i { animation: none !important; }
+  #kmc-hub .kmc-tile, #kmc-hub .kmc-tile:hover { transform: none !important; }
+}
 </style>
 
 <div id="kmc-hub"><p style="padding:24px 16px;text-align:center;font:16px/1.5 system-ui,sans-serif;color:#33415e;">If you can see this message, the student portal did not load. Please refresh the page, or let your coach know.</p></div>
@@ -479,6 +600,7 @@
     // The tiles. Each tile is one { ... } entry. Order here = order on the page.
     //   icon:  calendar, film, script, upload, play, link, book, chat, star, folder, check,
     //          gear, eye, heart, target, cursor, cycle
+    //   tone:  (optional) the 3D icon's color: fb, sky or indigo
     //   step:  (optional) the small line above the name, like "Step 1 · Weeks 1–4"
     //   about: (optional, videos tiles) a note shown above the videos when the step opens:
     //          { kicker:"Objective: Awareness", text:"what it does", facts:["$5 a day", "14 days"] }
@@ -514,35 +636,35 @@
     // and ratio:<the data-ratio number>, like { title:"...", voomly:"AbC123...", ratio: 1.777778 }.
     // A video with no link yet (url:"" and no voomly) is simply left out of the list.
     tiles: [
-      { icon: "gear",   step: "Start here", label: "Facebook Setup", blurb: "Business page and settings", type: "videos",
+      { icon: "gear", tone: "sky", step: "Start here", label: "Facebook Setup", blurb: "Business page and settings", type: "videos",
         about: { kicker: "Before your first ad", text: "Set up your Facebook business page and Business Manager, turn on two-factor authentication, and learn how to post your videos. Every ad runs on a post you make first, so this comes before anything else.", facts: ["One-time setup"] }, videos: [
           { title: "Creating a Facebook Business Page",                 voomly: "HLYIUkqLX8_N2lnXGwhntEKMDIRKZ4jfRs8ocgx7ONo2KrFnX", ratio: 1.777778 },
           { title: "Business Manager Setup and Two-Factor Authentication", voomly: "qRnZsATBh0jMjQ-3igtgT9QEDxs10tabh1Y5HTDK0M5xWDN9J", ratio: 1.777778 },
           { title: "How to Post Your Videos",                           voomly: "x6cIEo4nGTp6nFUkL3EHJkcWZTAQjpwgv3ctWTZQNuCCKm12U", ratio: 1.685185 }
         ] },
-      { icon: "eye",   step: "Step 1 · Weeks 1–4", label: "Reach Ads",      blurb: "Get known in your area",        type: "videos",
+      { icon: "eye", tone: "fb", step: "Step 1 · Weeks 1–4", label: "Reach Ads",      blurb: "Get known in your area",        type: "videos",
         about: { kicker: "Objective: Awareness", text: "Reach ads show your video to as many local people as possible, again and again, so they start to feel they know you. Run the 8 educational videos you filmed from your scripts, 2 a week, with no call to action. Promoting a listing? Run it as a Reach ad with a call to action.", facts: ["$5 a day (never under $3)", "14 days per ad", "Weeks 1–4"] }, videos: [
           { title: "How to Run a Reach Ad",  voomly: "07oSaAYsb51zMXliZjxJhsjmJHxuHXDTmC4yGSUHNMa8B34Id", ratio: 1.685185 },
           { title: "Running Listing Ads",    voomly: "w5vTeMuER1jewRNWnhMg-RnE-AHJ0C1GURZZTBpxIfbauzFAD", ratio: 1.777778 }
         ] },
-      { icon: "heart",  step: "Step 2 · Weeks 5–6", label: "Engagement Ads", blurb: "Views, likes and comments",     type: "videos",
+      { icon: "heart", tone: "indigo", step: "Step 2 · Weeks 5–6", label: "Engagement Ads", blurb: "Views, likes and comments",     type: "videos",
         about: { kicker: "Objective: Engagement", text: "Now that people know you, get them watching longer and interacting: views, likes, comments, shares and messages. Every interaction tells Meta people enjoy your content, which helps future ads cost less and grows the group you’ll retarget. Week 5 is Video Views, week 6 is Post Engagement. Calls to action start here.", facts: ["$5 a day", "14 days per ad", "Weeks 5–6"] }, videos: [
           { title: "How to Run Engagement Video Views Ads", voomly: "QAvZw5SFNNaA2FfEEA0-vo_UBd8HEjnuEIGUTAEe8P6LbWlgT", ratio: 1.683333 },
           { title: "How to Run Engagement Post Engagement Ads", voomly: "OLXS3u_Y3YOUAAVGX95sW8OHUReBjjs8QxLuGRUZBN6DFTgVf", ratio: 1.683333 }
         ] },
-      { icon: "target", step: "Step 3 · Weeks 7–8", label: "Retargeting Ads", blurb: "Reach people who watched",     type: "videos",
+      { icon: "target", tone: "sky", step: "Step 3 · Weeks 7–8", label: "Retargeting Ads", blurb: "Reach people who watched",     type: "videos",
         about: { kicker: "Audience: people who already know you", text: "Retargeting shows your videos again to people who already watched or engaged with your Facebook page or Instagram. First create your audiences, then run your ads to those audiences only. No interest words: your audience is already the right people.", facts: ["$5 a day", "14 days per ad", "Weeks 7–8"] }, videos: [
           { title: "Creating Your Audiences", voomly: "6kBP2t9ERhcG6OVIQiFqCldzYARJtDDq7xdpaRIsEOaHDHVrb", ratio: 1.683333 },
           { title: "Retargeting Ads",         voomly: "HsLDqUNcHts3IxBYYywUvqshKEQaF1S0qUBGWnoAA_lfIWEQo", ratio: 1.683333 }
         ] },
-      { icon: "cursor", step: "Step 4 · Ready to promote", label: "Traffic & Lead Ads", blurb: "Clicks and new leads", type: "videos",
+      { icon: "cursor", tone: "fb", step: "Step 4 · Ready to promote", label: "Traffic & Lead Ads", blurb: "Clicks and new leads", type: "videos",
         about: { kicker: "Objectives: Traffic and Leads", text: "Traffic ads send people to your website or funnel with a Learn More button. Lead ads collect names and contact info, with a form right on Facebook or on your funnel. Use short, to-the-point videos here, not educational ones. Before your first one, set up and test your pixel (only if you send people to your own page), and have a plan to call or text every lead the same day.", facts: ["Traffic: $8 a day, 14–30 days", "Lead: $10+ a day, at least 1 month"] }, videos: [
           { title: "Pixel Setup",     voomly: "aeuDNpYPBFhTB118ziVwXvtiCXmmIFZNUW41L64M-zIMLGFES", ratio: 1.777778 },
           { title: "Micro Budgeting", voomly: "It3JRvgESzsgBwvgEwk3WekWgQ1XPEZrA3S9aCMpKfrTAglZO", ratio: 1.6 },
           { title: "Traffic Ads",     voomly: "UnwvSeFMazJ1Gl8sGFH8Tq5_M05moEi1RWMLTTPpXLLZFwtdT", ratio: 1.777778 },
           { title: "Lead Ads",        voomly: "wgyMNTiLcUPVJywzNkRcgoBHDd50cX52lx8vaWw4UJb4cyIhe", ratio: 1.777778 }
         ] },
-      { icon: "cycle",  step: "Step 5 · Week 9 on", label: "The Cycle",      blurb: "Your monthly ad rhythm",        type: "videos",
+      { icon: "cycle", tone: "indigo", step: "Step 5 · Week 9 on", label: "The Cycle",      blurb: "Your monthly ad rhythm",        type: "videos",
         about: { kicker: "Ongoing: Reach and Engagement, every month", text: "From week 9 on, mix Reach and Engagement ads. Every ad has two ad sets, one for new people and one for retargeting, and every ad has a call to action. Each month, test at least 3 videos and run one Lead or Traffic ad with the winner.", facts: ["$5 a day campaign budget", "Week 9 onward"] }, videos: [
           { title: "The Cycle", url: "" }
         ] }
@@ -661,6 +783,7 @@
 
   // Build the page.
   var html = '<div class="kmc-head">' +
+    '<span class="kmc-orb o1" aria-hidden="true"></span><span class="kmc-orb o2" aria-hidden="true"></span><span class="kmc-orb o3" aria-hidden="true"></span>' +
     (PORTAL.monument ? '<span class="kmc-mono" aria-hidden="true">' + esc(PORTAL.monument) + '</span>' : '') +
     '<p class="kmc-eyebrow">' + esc(PORTAL.eyebrow) + '</p>' +
     '<h2 class="kmc-title">' + esc(PORTAL.titleBefore) + '<em>' + esc(PORTAL.titleAccent) + '</em>' + esc(PORTAL.titleAfter) + '</h2>' +
@@ -679,13 +802,13 @@
     shown.forEach(function (s, i) {
       var t = s.t;
       if (PORTAL.flow && i) { html += ARROW; }
-      var inner = '<span class="kmc-icon">' + icon(t.icon) + '</span>' +
+      var inner = '<span class="kmc-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmc-icon">' + icon(t.icon) + '</span>' +
         (t.step ? '<span class="kmc-step">' + esc(t.step) + '</span>' : '') +
         '<span class="kmc-label">' + esc(t.label) + '</span>' +
         '<span class="kmc-blurb">' + esc(t.blurb) + '</span>';
       var CUE_OUT = '<span class="kmc-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></span>';
       var CUE_DOWN = '<span class="kmc-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span>';
-      var d = ' style="--d:' + i + '"';
+      var d = ' style="--d:' + i + '"' + (/^(fb|sky|indigo)$/.test(t.tone || "") ? ' data-tone="' + t.tone + '"' : '');
       if (!s.ok) {
         html += '<button type="button" class="kmc-tile is-needed" data-i="' + i + '"' + d + ' disabled aria-disabled="true" title="Link needed - add the link in the settings">' +
           inner + '<span class="kmc-chip">Link needed</span></button>';
@@ -703,6 +826,27 @@
   var grid = root.querySelector(".kmc-grid");
   if (!grid) { return; }
   var tileEls = Array.prototype.slice.call(grid.querySelectorAll(".kmc-tile"));
+
+  // 3D tilt: the step card leans toward the mouse and its icon floats the other way.
+  // Mouse/trackpad only (phones keep it still), and off for people who prefer less motion.
+  if (!reduceMotion && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    tileEls.forEach(function (el) {
+      if (el.disabled) { return; }
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+        el.style.setProperty("--ry", (x * 12).toFixed(2) + "deg");
+        el.style.setProperty("--px", (x * 8).toFixed(1) + "px");
+        el.style.setProperty("--py", (y * 8).toFixed(1) + "px");
+        el.style.setProperty("--gx", Math.round((x + 0.5) * 100) + "%");
+        el.style.setProperty("--gy", Math.round((y + 0.5) * 100) + "%");
+      });
+      el.addEventListener("pointerleave", function () {
+        ["--rx", "--ry", "--px", "--py"].forEach(function (k) { el.style.removeProperty(k); });
+      });
+    });
+  }
 
   var PANEL_ID = "kmc-hub-panel-" + Math.random().toString(36).slice(2, 8);
   var current = null;   // { tile, panel }
