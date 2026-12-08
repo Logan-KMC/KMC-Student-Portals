@@ -1,0 +1,33 @@
+<!-- ============================================================
+     Modules 5-10 Menu: GHL embed code
+     Paste EVERYTHING in this file into a GHL Custom JS/HTML (Code) element.
+     The iframe grows and shrinks with the portal, so dropdowns are never cut off.
+     ============================================================ -->
+<iframe
+  id="kmc-portal-modules-menu"
+  src="https://logan-kmc.github.io/KMC-Student-Portals/modules-5-10-menu.html"
+  title="Modules 5-10 Menu"
+  style="width: 100%; height: 640px; border: 0; display: block;"
+></iframe>
+<script>
+(function () {
+  var frame = document.getElementById("kmc-portal-modules-menu");
+  window.addEventListener("message", function (e) {
+    if (!frame || e.source !== frame.contentWindow || e.origin !== "https://logan-kmc.github.io") { return; }
+    var d = e.data || {};
+    // The portal reports its height: match it so nothing is cut off.
+    if (d.type === "kmc-hub-height" && d.height > 0) {
+      frame.style.height = d.height + "px";
+      // If GHL put this code inside its own box (course lessons do), tell that page the height too.
+      if (window.parent !== window) { window.parent.postMessage({ type: "kmc-portal-height", height: d.height }, "*"); }
+    }
+    // A dropdown opened: bring it into view if it is below the fold.
+    if (d.type === "kmc-hub-scroll") {
+      var y = frame.getBoundingClientRect().top + window.pageYOffset + (d.top || 0);
+      if (y < window.pageYOffset || y > window.pageYOffset + window.innerHeight * 0.6) {
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+  });
+})();
+</script>

@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modules 5-10 Menu - Student Portal (preview)</title>
+<style>
+  /* PREVIEW-ONLY styles. These are NOT part of what you paste into GHL. */
+  body { margin: 0; background: #F5F2EB; padding: 24px 0 40px; }
+</style>
+</head>
+<body>
+
+<!-- ===== COPY FROM HERE INTO GHL ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Geist:wght@400;500;600;700&display=swap">
+
+<style>
+#kmc-hub, #kmc-hub * { box-sizing: border-box; }
+#kmc-hub {
+  --onyx: #0A2E35; --emerald: #164F50; --sapphire: #087F7B; --paraiba: #2FCFC0;
+  --moonstone: #F5F2EB; --ink: #030B14; --platinum: #D9E6EA; --pink: #F01878;
+  --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--moonstone);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+  width: 100%;
+  text-align: left;
+}
+/* Shield against the host page (GHL) styling plain tags like p, button, svg.
+   It skips the inside of a Voomly player, which brings its own styles. */
+#kmc-hub *:not(.kmc-voomly *) {
+  font-family: inherit; font-size: inherit; font-weight: inherit; font-style: inherit;
+  line-height: inherit; letter-spacing: inherit; text-transform: inherit;
+  text-align: inherit; color: inherit; text-shadow: none;
+}
+#kmc-hub svg:not(.kmc-voomly *) { fill: none; stroke: currentColor; }
+#kmc-hub a:not(.kmc-voomly *), #kmc-hub a:not(.kmc-voomly *):hover { text-decoration: none; }
+#kmc-hub h2, #kmc-hub h3, #kmc-hub p { margin: 0; padding: 0; }
+#kmc-hub .kmc-label, #kmc-hub .kmc-blurb, #kmc-hub .kmc-title,
+#kmc-hub .kmc-panel-title, #kmc-hub .kmc-vitem span { overflow-wrap: anywhere; }
+
+/* Header card */
+#kmc-hub .kmc-head {
+  position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(47,207,192,.20) 0%, rgba(47,207,192,0) 55%),
+    radial-gradient(60% 90% at 0% 100%, rgba(8,127,123,.30) 0%, rgba(8,127,123,0) 60%),
+    linear-gradient(135deg, var(--onyx) 0%, #0c3840 55%, var(--emerald) 100%);
+  color: var(--moonstone);
+  border-radius: 24px; padding: 48px 40px 44px; margin-bottom: 24px;
+  box-shadow: 0 18px 40px -18px rgba(10,46,53,.55);
+}
+/* Fine hairline grid, fading out to the left */
+#kmc-hub .kmc-head::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(217,230,234,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217,230,234,.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 70%);
+  mask-image: linear-gradient(270deg, #000 0%, transparent 70%);
+}
+/* Big tone-on-tone numeral */
+#kmc-hub .kmc-mono {
+  position: absolute; right: 28px; top: 50%; transform: translateY(-50%); z-index: -1;
+  font-family: var(--serif); font-weight: 600; font-style: italic;
+  font-size: clamp(130px, 19vw, 230px); line-height: .8; letter-spacing: -.02em;
+  color: rgba(47,207,192,.07); -webkit-text-stroke: 1.5px rgba(47,207,192,.38);
+  pointer-events: none; user-select: none;
+}
+#kmc-hub .kmc-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--paraiba);
+  margin-bottom: 16px;
+}
+#kmc-hub .kmc-eyebrow::before {
+  content: ""; width: 32px; height: 2px; border-radius: 2px; background: var(--paraiba); flex: none;
+}
+#kmc-hub .kmc-title {
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(34px, 6vw, 56px); line-height: 1.05;
+  color: var(--moonstone); margin-bottom: 14px;
+}
+#kmc-hub .kmc-title em { font-style: italic; font-weight: 500; color: var(--paraiba); }
+#kmc-hub .kmc-sub { font-size: 18px; line-height: 1.5; color: var(--platinum); max-width: 46ch; }
+
+/* Tile grid */
+#kmc-hub .kmc-grid {
+  position: relative;
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr;
+}
+#kmc-hub .kmc-tile {
+  appearance: none; -webkit-appearance: none;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  width: 100%; min-height: 148px; margin: 0;
+  padding: 20px;
+  text-align: left; text-decoration: none;
+  font-family: var(--sans); font-size: 16px; line-height: 1.35;
+  color: var(--ink); background: #fff;
+  border: 1px solid var(--platinum); border-radius: 16px;
+  cursor: pointer; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #fbfaf6 100%);
+  box-shadow: 0 1px 2px rgba(10,46,53,.05), 0 8px 24px -16px rgba(10,46,53,.25);
+  transition: transform .2s ease, border-color .2s ease, background .25s ease, color .25s ease, box-shadow .2s ease;
+  animation: kmc-rise .5s cubic-bezier(.2,.7,.2,1) backwards;
+  animation-delay: calc(var(--d, 0) * 70ms);
+}
+@keyframes kmc-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* Accent line that sweeps across the top on hover */
+#kmc-hub .kmc-tile::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--sapphire), var(--paraiba));
+  transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+}
+#kmc-hub .kmc-tile:hover::before, #kmc-hub .kmc-tile:focus-visible::before { transform: scaleX(1); }
+#kmc-hub .kmc-tile.is-needed::before { display: none; }
+#kmc-hub .kmc-tile:hover, #kmc-hub .kmc-tile:focus-visible {
+  transform: translateY(-4px); border-color: rgba(8,127,123,.45);
+  box-shadow: 0 2px 4px rgba(10,46,53,.06), 0 18px 34px -16px rgba(10,46,53,.40);
+}
+#kmc-hub .kmc-cue {
+  position: absolute; right: 16px; bottom: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--platinum); color: var(--sapphire);
+  transition: transform .25s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+#kmc-hub .kmc-cue svg { width: 16px; height: 16px; display: block; }
+#kmc-hub .kmc-tile:hover .kmc-cue { background: var(--sapphire); border-color: var(--sapphire); color: #fff; }
+#kmc-hub a.kmc-tile:hover .kmc-cue { transform: translate(2px, -2px); }
+#kmc-hub .kmc-tile.is-open .kmc-cue { transform: rotate(180deg); background: var(--paraiba); border-color: var(--paraiba); color: var(--onyx); }
+#kmc-hub .kmc-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 16px;
+  background: linear-gradient(140deg, var(--emerald) 0%, var(--onyx) 100%);
+  color: var(--paraiba); margin-bottom: 14px; flex: none;
+  box-shadow: inset 0 0 0 1px rgba(47,207,192,.18), 0 6px 14px -8px rgba(10,46,53,.6);
+  transition: transform .25s ease;
+}
+#kmc-hub .kmc-tile:hover .kmc-icon { transform: rotate(-6deg) scale(1.06); }
+#kmc-hub .kmc-icon svg { width: 24px; height: 24px; display: block; }
+#kmc-hub .kmc-label { font-weight: 600; font-size: 17px; color: inherit; }
+#kmc-hub .kmc-blurb { font-size: 16px; color: #4a5a60; padding-right: 40px; }
+#kmc-hub .kmc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#kmc-hub .kmc-tile.is-open {
+  background: linear-gradient(150deg, var(--onyx) 0%, var(--emerald) 100%);
+  color: var(--moonstone); border-color: var(--onyx);
+  box-shadow: 0 0 0 1px rgba(47,207,192,.35), 0 20px 36px -16px rgba(10,46,53,.6);
+}
+#kmc-hub .kmc-tile.is-open .kmc-blurb { color: var(--platinum); }
+#kmc-hub .kmc-tile.is-open .kmc-icon { background: var(--paraiba); color: var(--onyx); }
+#kmc-hub .kmc-tile.is-needed {
+  border-style: dashed; background: transparent; color: #5b6a70; cursor: not-allowed;
+}
+#kmc-hub .kmc-tile.is-needed:hover { transform: none; box-shadow: none; border-color: var(--platinum); }
+#kmc-hub .kmc-tile.is-needed .kmc-icon { background: var(--platinum); color: #5b6a70; box-shadow: none; }
+#kmc-hub .kmc-tile.is-needed:hover .kmc-icon { transform: none; }
+#kmc-hub .kmc-chip {
+  margin-top: auto; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+  padding: 3px 10px; border-radius: 999px; background: var(--platinum); color: #35474d;
+}
+#kmc-hub .kmc-tile:focus-visible, #kmc-hub .kmc-btn:focus-visible,
+#kmc-hub .kmc-close:focus-visible, #kmc-hub .kmc-vitem:focus-visible {
+  outline: 3px solid var(--sapphire); outline-offset: 2px;
+}
+/* The close button sits on the dark header, so its ring is the light accent. */
+#kmc-hub .kmc-close:focus-visible { outline-color: var(--paraiba); }
+
+/* Dropdown panel */
+#kmc-hub .kmc-panel {
+  grid-column: 1 / -1; position: relative;
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows .28s ease, opacity .28s ease;
+}
+#kmc-hub .kmc-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
+#kmc-hub .kmc-panel-clip { overflow: hidden; min-height: 0; }
+#kmc-hub .kmc-panel-card {
+  background: #fff; border: 1px solid var(--platinum); border-radius: 16px; overflow: hidden;
+}
+#kmc-hub .kmc-caret {
+  position: absolute; top: -8px; left: 50px; width: 16px; height: 16px;
+  margin-left: -8px; background: var(--onyx); transform: rotate(45deg);
+  border-radius: 3px 0 0 0; z-index: 2; pointer-events: none;
+}
+#kmc-hub .kmc-panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background:
+    radial-gradient(80% 160% at 100% 0%, rgba(47,207,192,.18) 0%, rgba(47,207,192,0) 60%),
+    linear-gradient(135deg, var(--onyx) 0%, var(--emerald) 100%);
+  color: var(--moonstone); padding: 12px 14px 12px 24px; min-height: 64px;
+}
+#kmc-hub .kmc-panel-title { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--moonstone); }
+#kmc-hub .kmc-close {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 44px; height: 44px; border-radius: 50%; margin: 0; padding: 0;
+  background: transparent; color: var(--moonstone);
+  border: 1px solid rgba(217,230,234,.4); cursor: pointer;
+  font-family: var(--sans); font-size: 26px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+#kmc-hub .kmc-close:hover { border-color: var(--paraiba); }
+#kmc-hub .kmc-panel-body { padding: 16px 20px 20px; }
+#kmc-hub .kmc-toolbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+#kmc-hub .kmc-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 22px; border-radius: 999px;
+  background: var(--pink); color: #fff; text-decoration: none;
+  /* 19px bold = "large text", so white on brand pink meets contrast (4.1:1, needs 3:1) */
+  font-family: var(--sans); font-weight: 700; font-size: 19px;
+  transition: transform .15s ease;
+}
+#kmc-hub .kmc-btn:hover { transform: translateY(-1px); color: #fff; }
+#kmc-hub .kmc-frame { display: block; width: 100%; height: 1000px; border: 0; border-radius: 10px; background: var(--moonstone); }
+#kmc-hub .kmc-frame.is-embed { height: 700px; }
+/* Calendar: drawn at desktop width and shrunk to fit (see fit() in the script) */
+#kmc-hub .kmc-panel-body.is-calendar { padding: 10px; }
+#kmc-hub .kmc-fit { position: relative; width: 100%; overflow: hidden; border-radius: 10px; background: #F3F1FA; }
+#kmc-hub .kmc-fit-frame { display: block; border: 0; transform-origin: 0 0; background: #F3F1FA; }
+
+/* Videos */
+#kmc-hub .kmc-vlist { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 8px; }
+#kmc-hub .kmc-vitem {
+  appearance: none; -webkit-appearance: none; width: 100%; margin: 0;
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px;
+  text-align: left; font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--ink);
+  background: var(--moonstone); border: 1px solid var(--platinum); border-radius: 12px; cursor: pointer;
+}
+#kmc-hub .kmc-vitem:hover { border-color: var(--sapphire); }
+#kmc-hub .kmc-vitem.is-playing { background: var(--emerald); color: var(--moonstone); border-color: var(--emerald); }
+#kmc-hub .kmc-vitem svg { width: 20px; height: 20px; flex: none; color: var(--sapphire); }
+#kmc-hub .kmc-vitem.is-playing svg { color: var(--paraiba); }
+#kmc-hub .kmc-player { margin-top: 16px; }#kmc-hub .kmc-player-box { aspect-ratio: 16 / 9; width: 100%; background: var(--ink); border-radius: 12px; overflow: hidden; }
+#kmc-hub .kmc-player-box iframe, #kmc-hub .kmc-player-box video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
+/* Notice (a link tile with a message to read first) */
+#kmc-hub .kmc-notice { max-width: 820px; padding: 8px 4px 4px; }
+#kmc-hub .kmc-notice-kicker {
+  font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--sapphire); margin-bottom: 6px;
+}
+#kmc-hub .kmc-notice-title { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.1; color: var(--onyx); }
+#kmc-hub .kmc-notice-intro { margin-top: 6px; color: #4a5a60; }
+#kmc-hub .kmc-notice-list-title { margin: 20px 0 10px; font-weight: 600; color: var(--onyx); }
+#kmc-hub .kmc-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#kmc-hub .kmc-checks li {
+  display: flex; align-items: flex-start; gap: 10px; margin: 0;
+  padding: 10px 14px; background: var(--moonstone); border: 1px solid var(--platinum); border-radius: 12px;
+}
+#kmc-hub .kmc-checks .kmc-mark { flex: none; width: 1.4em; text-align: center; }
+#kmc-hub .kmc-notice-outro {
+  margin-top: 16px; padding: 12px 16px; color: #35474d;
+  background: rgba(47,207,192,.08); border-left: 3px solid var(--sapphire); border-radius: 0 10px 10px 0;
+}
+#kmc-hub .kmc-notice-actions { margin-top: 20px; }
+
+#kmc-hub .kmc-empty { text-align: center; padding: 36px 16px; font-size: 18px; color: #35474d; }
+#kmc-hub .kmc-foot {
+  text-align: center; margin-top: 28px; font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: #5b6a70;
+}
+
+@media (max-width: 900px) {
+  #kmc-hub .kmc-sub { max-width: 34ch; }
+  #kmc-hub .kmc-mono { font-size: 150px; right: 22px; }
+}
+@media (max-width: 600px) {
+  /* Too narrow for the big number to sit beside the words; hide it on phones. */
+  #kmc-hub .kmc-mono { display: none; }
+}
+@media (max-width: 900px) and (min-width: 601px) {
+  #kmc-hub .kmc-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+@media (max-width: 600px) {
+  #kmc-hub { padding: 12px; }
+  #kmc-hub .kmc-head { padding: 30px 22px 28px; border-radius: 18px; }
+  #kmc-hub .kmc-cue { right: 12px; bottom: 12px; width: 28px; height: 28px; }
+  #kmc-hub .kmc-blurb { padding-right: 30px; }
+  #kmc-hub .kmc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #kmc-hub .kmc-tile { min-height: 140px; padding: 16px; }
+  #kmc-hub .kmc-panel-body { padding: 12px 12px 16px; }
+  #kmc-hub .kmc-panel-title { font-size: 24px; }
+  #kmc-hub .kmc-frame { height: 1100px; }
+  #kmc-hub .kmc-frame.is-embed { height: 800px; }
+  #kmc-hub .kmc-toolbar { justify-content: stretch; }
+  #kmc-hub .kmc-toolbar .kmc-btn { width: 100%; }
+  #kmc-hub .kmc-checks { grid-template-columns: 1fr; }
+  #kmc-hub .kmc-notice-title { font-size: 26px; }
+  #kmc-hub .kmc-notice-actions .kmc-btn { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kmc-hub .kmc-panel, #kmc-hub .kmc-tile, #kmc-hub .kmc-btn,
+  #kmc-hub .kmc-tile::before, #kmc-hub .kmc-cue, #kmc-hub .kmc-icon { transition: none; }
+  #kmc-hub .kmc-tile { animation: none; }
+  #kmc-hub .kmc-tile:hover, #kmc-hub .kmc-tile:focus-visible, #kmc-hub .kmc-btn:hover,
+  #kmc-hub .kmc-tile:hover .kmc-icon, #kmc-hub a.kmc-tile:hover .kmc-cue { transform: none; }
+}
+
+/* ===== Menu look: big module numbers, richer cards ===== */
+#kmc-hub .kmc-grid { gap: 18px; }
+#kmc-hub .kmc-tile { min-height: 190px; padding: 24px 24px 22px; border-radius: 20px; }
+#kmc-hub .kmc-num {
+  position: absolute; right: 18px; top: 6px; z-index: 0; pointer-events: none;
+  font-family: var(--serif); font-style: italic; font-weight: 600;
+  font-size: 84px; line-height: 1; letter-spacing: -.03em;
+  color: rgba(47,207,192,0); -webkit-text-stroke: 1.25px rgba(8,127,123,.28);
+  transition: color .3s ease, -webkit-text-stroke-color .3s ease, transform .35s ease;
+}
+#kmc-hub .kmc-tile:hover .kmc-num, #kmc-hub .kmc-tile:focus-visible .kmc-num {
+  color: rgba(47,207,192,.12); -webkit-text-stroke-color: rgba(8,127,123,.6); transform: translateY(-2px);
+}
+#kmc-hub .kmc-tile.is-needed .kmc-num { -webkit-text-stroke-color: rgba(91,106,112,.25); }
+#kmc-hub .kmc-icon, #kmc-hub .kmc-label, #kmc-hub .kmc-blurb, #kmc-hub .kmc-chip { position: relative; z-index: 1; }
+#kmc-hub .kmc-icon { margin-bottom: 18px; }
+#kmc-hub .kmc-label { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--onyx); }
+#kmc-hub .kmc-blurb { margin-top: 4px; }
+/* Hover: the card fills with the brand gradient */
+#kmc-hub a.kmc-tile:hover, #kmc-hub a.kmc-tile:focus-visible {
+  background: linear-gradient(150deg, var(--onyx) 0%, var(--emerald) 100%); border-color: var(--onyx);
+}
+#kmc-hub a.kmc-tile:hover .kmc-label, #kmc-hub a.kmc-tile:focus-visible .kmc-label { color: var(--moonstone); }
+#kmc-hub a.kmc-tile:hover .kmc-blurb, #kmc-hub a.kmc-tile:focus-visible .kmc-blurb { color: var(--platinum); }
+#kmc-hub a.kmc-tile:hover .kmc-icon, #kmc-hub a.kmc-tile:focus-visible .kmc-icon { background: var(--paraiba); color: var(--onyx); }
+#kmc-hub a.kmc-tile:hover .kmc-num, #kmc-hub a.kmc-tile:focus-visible .kmc-num { -webkit-text-stroke-color: rgba(47,207,192,.6); }
+#kmc-hub a.kmc-tile:hover .kmc-cue, #kmc-hub a.kmc-tile:focus-visible .kmc-cue { background: var(--paraiba); border-color: var(--paraiba); color: var(--onyx); transform: translateX(3px); }
+@media (max-width: 600px) {
+  #kmc-hub .kmc-tile { min-height: 158px; padding: 16px; border-radius: 16px; }
+  #kmc-hub .kmc-num { font-size: 56px; right: 10px; top: 4px; }
+  #kmc-hub .kmc-icon { width: 44px; height: 44px; border-radius: 13px; margin-bottom: 12px; }
+  #kmc-hub .kmc-label { font-size: 22px; }
+  #kmc-hub .kmc-blurb { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kmc-hub .kmc-num, #kmc-hub a.kmc-tile:hover .kmc-cue { transition: none; transform: none; }
+}
+
+/* ===== 3D icons and tilting cards ===== */
+#kmc-hub .kmc-tile[data-tone] { --c1: #5FF0E0; --c2: #16A89B; --c3: #0A6E66; --c4: #064943; }
+#kmc-hub .kmc-tile[data-tone="ocean"]   { --c1: #7FD6FF; --c2: #1F8FC4; --c3: #0D5E88; --c4: #073D5A; }
+#kmc-hub .kmc-tile[data-tone="emerald"] { --c1: #8BF0B8; --c2: #23A86A; --c3: #126B45; --c4: #0A4630; }
+#kmc-hub .kmc-icon {
+  width: 68px; height: 68px; border-radius: 20px; margin-bottom: 18px; color: #fff;
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 45%),
+    linear-gradient(155deg, var(--c1, #5FF0E0) 0%, var(--c2, #16A89B) 48%, var(--c3, #0A6E66) 100%);
+  /* top light, bottom shade, a solid "side" for depth, then the drop shadow */
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.55),
+    inset 0 -4px 6px rgba(0,0,0,.22),
+    0 1px 0 var(--c3, #0A6E66), 0 2px 0 var(--c3, #0A6E66), 0 3px 0 var(--c4, #064943),
+    0 4px 0 var(--c4, #064943), 0 5px 0 var(--c4, #064943),
+    0 14px 18px -6px rgba(10,46,53,.45);
+  transform: translate(var(--px, 0), var(--py, 0));
+  transition: transform .18s ease-out, box-shadow .25s ease;
+  animation: kmc-float 4.5s ease-in-out infinite; animation-delay: calc(var(--d, 0) * -0.7s);
+}
+#kmc-hub .kmc-icon svg {
+  width: 32px; height: 32px; stroke-width: 2;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.22)) drop-shadow(0 0 6px rgba(255,255,255,.25));
+}
+@keyframes kmc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+/* The card itself leans toward the pointer, with a soft light where the pointer is */
+#kmc-hub a.kmc-tile {
+  transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
+  transition: transform .18s ease-out, border-color .2s ease, background .25s ease, color .25s ease, box-shadow .2s ease;
+}
+#kmc-hub a.kmc-tile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(47,207,192,.28), transparent 60%);
+  transition: opacity .25s ease;
+}
+#kmc-hub a.kmc-tile:hover::after { opacity: 1; }
+#kmc-hub a.kmc-tile .kmc-cue, #kmc-hub a.kmc-tile .kmc-num { z-index: 1; }
+#kmc-hub a.kmc-tile:hover, #kmc-hub a.kmc-tile:focus-visible {
+  transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-6px);
+  box-shadow: 0 2px 4px rgba(10,46,53,.08), 0 28px 40px -18px rgba(10,46,53,.55);
+}
+/* Hover: the icon pops up with a bounce and keeps its color */
+#kmc-hub a.kmc-tile:hover .kmc-icon, #kmc-hub a.kmc-tile:focus-visible .kmc-icon {
+  background:
+    radial-gradient(120% 90% at 30% 15%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 45%),
+    linear-gradient(155deg, var(--c1, #5FF0E0) 0%, var(--c2, #16A89B) 48%, var(--c3, #0A6E66) 100%);
+  color: #fff;
+  transform: translate(var(--px, 0), calc(var(--py, 0px) - 6px)) scale(1.1) rotate(-4deg);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.6), inset 0 -4px 6px rgba(0,0,0,.22),
+    0 1px 0 var(--c3, #0A6E66), 0 2px 0 var(--c3, #0A6E66), 0 3px 0 var(--c4, #064943),
+    0 4px 0 var(--c4, #064943), 0 5px 0 var(--c4, #064943), 0 6px 0 var(--c4, #064943),
+    0 0 0 6px rgba(47,207,192,.14), 0 22px 26px -8px rgba(0,0,0,.5);
+}
+#kmc-hub .kmc-tile.is-needed .kmc-icon { animation: none; filter: grayscale(1) opacity(.55); }
+/* The big number drifts the opposite way, for depth */
+#kmc-hub a.kmc-tile .kmc-num { translate: calc(var(--px, 0px) * -1.2) calc(var(--py, 0px) * -1.2); }
+@media (max-width: 600px) {
+  #kmc-hub .kmc-icon { width: 54px; height: 54px; border-radius: 16px; }
+  #kmc-hub .kmc-icon svg { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kmc-hub .kmc-icon { animation: none; }
+  #kmc-hub a.kmc-tile, #kmc-hub a.kmc-tile:hover, #kmc-hub a.kmc-tile:hover .kmc-icon { transform: none; }
+}
+
+/* ===== Extra fun: app-style cards, colors, sparkles, bounce ===== */
+#kmc-hub .kmc-grid { gap: 20px; }
+/* Centered, app-icon style cards with a soft tint of their color */
+#kmc-hub .kmc-tile {
+  align-items: center; text-align: center; justify-content: center;
+  min-height: 230px; padding: 30px 18px 26px; border-radius: 24px;
+  border: 2px solid rgba(255,255,255,.9);
+}
+#kmc-hub .kmc-tile[data-tone] {
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--tint, #E3FBF8) 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, #fff 0%, #fbfaf6 100%);
+  box-shadow: 0 0 0 1px var(--ring, rgba(22,168,155,.22)), 0 10px 26px -14px rgba(10,46,53,.35);
+}
+#kmc-hub .kmc-tile[data-tone="aqua"]    { --tint: #DDFBF7; --ring: rgba(22,168,155,.25); --glow: rgba(47,207,192,.45); }
+#kmc-hub .kmc-tile[data-tone="ocean"]   { --tint: #DEF1FD; --ring: rgba(31,143,196,.25); --glow: rgba(95,190,255,.45); }
+#kmc-hub .kmc-tile[data-tone="emerald"] { --tint: #DFF8EA; --ring: rgba(35,168,106,.25); --glow: rgba(110,230,160,.45); }
+#kmc-hub .kmc-icon { width: 92px; height: 92px; border-radius: 28px; margin: 0 0 18px; }
+#kmc-hub .kmc-icon svg { width: 42px; height: 42px; }
+#kmc-hub .kmc-label { font-size: 28px; }
+#kmc-hub .kmc-blurb { padding-right: 0; max-width: 26ch; }
+/* A shine that sweeps across each icon now and then */
+#kmc-hub .kmc-icon { overflow: hidden; position: relative; }
+#kmc-hub .kmc-icon::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%;
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.65) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-18deg);
+  animation: kmc-shine 5s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 0.8s + 1s);
+}
+@keyframes kmc-shine { 0%, 70% { left: -60%; } 90%, 100% { left: 130%; } }
+/* Cards bounce in one after another */
+#kmc-hub .kmc-tile { animation: kmc-pop .7s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: calc(var(--d, 0) * 90ms + 120ms); }
+@keyframes kmc-pop { from { opacity: 0; transform: translateY(26px) scale(.86); } to { opacity: 1; transform: none; } }
+/* Hover: stay light (no dark fill), glow in the card's color, icon does a jelly wiggle */
+#kmc-hub a.kmc-tile:hover, #kmc-hub a.kmc-tile:focus-visible {
+  background:
+    radial-gradient(130% 90% at 50% 0%, var(--tint, #E3FBF8) 0%, rgba(255,255,255,0) 75%),
+    linear-gradient(180deg, #fff 0%, #fbfaf6 100%);
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--ring, rgba(22,168,155,.3)), 0 0 34px -4px var(--glow, rgba(47,207,192,.45)), 0 28px 40px -20px rgba(10,46,53,.5);
+}
+#kmc-hub a.kmc-tile:hover .kmc-label, #kmc-hub a.kmc-tile:focus-visible .kmc-label { color: var(--onyx); }
+#kmc-hub a.kmc-tile:hover .kmc-blurb, #kmc-hub a.kmc-tile:focus-visible .kmc-blurb { color: #4a5a60; }
+#kmc-hub a.kmc-tile:hover .kmc-icon, #kmc-hub a.kmc-tile:focus-visible .kmc-icon { animation: kmc-jelly .7s ease both; }
+@keyframes kmc-jelly {
+  0% { scale: 1 1; } 25% { scale: 1.16 .86; } 45% { scale: .9 1.12; } 65% { scale: 1.06 .95; } 82% { scale: .98 1.03; } 100% { scale: 1 1; }
+}
+#kmc-hub a.kmc-tile::after { background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 0%), var(--glow, rgba(47,207,192,.3)), transparent 60%); opacity: 0; }
+#kmc-hub a.kmc-tile:hover::after { opacity: .55; }
+/* Sparkles that twinkle around the icon on hover */
+#kmc-hub .kmc-sparks { position: absolute; left: 50%; top: 30px; width: 92px; height: 92px; margin-left: -46px; z-index: 2; pointer-events: none; }
+#kmc-hub .kmc-sparks i {
+  position: absolute; width: 14px; height: 14px; opacity: 0; scale: 0;
+  background: var(--c1, #5FF0E0);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+#kmc-hub .kmc-sparks i:nth-child(1) { left: -18px; top: 4px; }
+#kmc-hub .kmc-sparks i:nth-child(2) { right: -20px; top: -8px; width: 18px; height: 18px; background: #FFD54A; }
+#kmc-hub .kmc-sparks i:nth-child(3) { right: -14px; bottom: 6px; width: 10px; height: 10px; }
+#kmc-hub .kmc-sparks i:nth-child(4) { left: -8px; bottom: -6px; width: 11px; height: 11px; background: #FFD54A; }
+#kmc-hub a.kmc-tile:hover .kmc-sparks i, #kmc-hub a.kmc-tile:focus-visible .kmc-sparks i { animation: kmc-twinkle 1.2s ease-in-out infinite; }
+#kmc-hub a.kmc-tile:hover .kmc-sparks i:nth-child(2) { animation-delay: .15s; }
+#kmc-hub a.kmc-tile:hover .kmc-sparks i:nth-child(3) { animation-delay: .35s; }
+#kmc-hub a.kmc-tile:hover .kmc-sparks i:nth-child(4) { animation-delay: .55s; }
+@keyframes kmc-twinkle { 0% { opacity: 0; scale: 0; rotate: 0deg; } 40% { opacity: 1; scale: 1.1; } 70% { opacity: 1; scale: .8; rotate: 45deg; } 100% { opacity: 0; scale: 0; rotate: 90deg; } }
+/* Header: glossy bubbles drifting about */
+#kmc-hub .kmc-orb {
+  position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 22%), radial-gradient(circle at 50% 50%, var(--o1) 0%, var(--o2) 70%);
+  box-shadow: inset -8px -10px 18px rgba(0,0,0,.25), 0 14px 30px -10px rgba(0,0,0,.45);
+  animation: kmc-drift 9s ease-in-out infinite;
+}
+#kmc-hub .kmc-orb.o1 { --o1: #5FF0E0; --o2: #0A6E66; width: 110px; height: 110px; right: 9%; top: 18%; }
+#kmc-hub .kmc-orb.o2 { --o1: #7FD6FF; --o2: #0D5E88; width: 58px; height: 58px; right: 26%; top: 58%; animation-duration: 7s; animation-delay: -2s; }
+#kmc-hub .kmc-orb.o3 { --o1: #8BF0B8; --o2: #126B45; width: 36px; height: 36px; right: 4%; bottom: 14%; animation-duration: 6s; animation-delay: -4s; }
+@keyframes kmc-drift { 0%, 100% { translate: 0 0; } 33% { translate: -10px -12px; } 66% { translate: 8px 6px; } }
+@media (max-width: 600px) {
+  #kmc-hub .kmc-tile { min-height: 186px; padding: 22px 10px 18px; border-radius: 20px; }
+  #kmc-hub .kmc-icon { width: 70px; height: 70px; border-radius: 22px; margin-bottom: 12px; }
+  #kmc-hub .kmc-icon svg { width: 32px; height: 32px; }
+  #kmc-hub .kmc-sparks { top: 22px; width: 70px; height: 70px; margin-left: -35px; }
+  #kmc-hub .kmc-label { font-size: 23px; }
+  #kmc-hub .kmc-orb.o1 { width: 70px; height: 70px; right: 5%; top: 10%; }
+  #kmc-hub .kmc-orb.o2, #kmc-hub .kmc-orb.o3 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kmc-hub .kmc-tile, #kmc-hub .kmc-icon::after, #kmc-hub .kmc-orb, #kmc-hub a.kmc-tile:hover .kmc-icon,
+  #kmc-hub a.kmc-tile:hover .kmc-sparks i { animation: none; }
+}
+</style>
+
+<div id="kmc-hub"><p style="padding:24px 16px;text-align:center;font:16px/1.5 system-ui,sans-serif;color:#35474d;">If you can see this message, the student portal did not load. Please refresh the page, or let your coach know.</p></div>
+
+<script>
+(function () {
+  /* ====================================================================
+     SETTINGS - this is the ONLY part you need to edit.
+     Everything between the quote marks is plain text you can change.
+     Do not delete commas, quote marks, or brackets.
+     ==================================================================== */
+  var PORTAL = {
+
+    // true  = while you are still setting up, any tile that has no link yet
+    //         shows a dashed "Link needed" box so you can see what is missing.
+    // false = (set this before launch) tiles with no link are hidden, so
+    //         students only ever see tiles that work.
+    setupMode: true,
+
+    // The small caps line above the title.
+    eyebrow: "Modules 5–10",
+
+    // The big outlined number in the corner of the header. Use "" for none.
+    monument: "",
+
+    // The big title is built from three pieces so the middle word shows in
+    // the fancy italic style. "Your " + "Student" + " Portal" = Your Student Portal
+    // Keep the spaces inside the quote marks where they are.
+    titleBefore: "Your ",
+    titleAccent: "Module",
+    titleAfter: " Menu",
+
+    // The sentence under the title.
+    subtitle: "Pick a module to open its portal.",
+
+    // Where the tiles open their link:
+    //   "_top"   = the whole page goes to the module (best inside GHL, like a menu)
+    //   "_blank" = a new browser tab
+    linkTarget: "_top",
+
+    // The tiles. Each tile is one { ... } entry. Order here = order on the page.
+    //   icon:  calendar, film, script, upload, play, link, book, chat, star, folder, check, megaphone, globe, social, palette, home
+    //   tone:  (optional) the 3D icon's color: aqua, ocean or emerald
+    //   label: the name on the tile
+    //   blurb: the short line under the name
+    //   type:  "link"     = opens the web address in a new tab
+    //          "calendar" = opens a dropdown showing your calendar, shrunk to fit so the
+    //                       whole week stays on one line. designHeight = how tall the
+    //                       calendar page is at full width (raise it if the bottom gets cut off).
+    //          "videos"   = opens a dropdown list of videos that play in place
+    //          "embed"    = opens a dropdown showing any web page inside it
+    //          "voomly"   = opens a dropdown that plays one Voomly video. Paste the
+    //                       Voomly share link (https://share.voomly.com/v/...) as url.
+    //                       ratio (optional) = the data-ratio number from Voomly's
+    //                       embed code, so the player is the right shape.
+    //   url:   the web address (for link, calendar and embed). Paste it between the quotes.
+    //          Leave it as "" if you do not have it yet. Never guess one.
+    //   notice (optional, link tiles only): instead of opening the link straight away,
+    //          the tile opens a dropdown with this message and a button to the link.
+    //          kicker, title, intro, listTitle, outro, button are plain text (use "" to skip one);
+    //          items is a list of lines. Start a line with an emoji to use it as the bullet.
+    //
+    // Example of a finished link tile:
+    //   { icon:"script", label:"Scripts", blurb:"Your word-for-word scripts", type:"link", url:"https://example.com/scripts" },
+    //
+    // Example of a finished videos tile (each video is { title, url }):
+    //   videos:[
+    //     { title:"Welcome - start here", url:"https://www.youtube.com/watch?v=XXXXXXXXXXX" },
+    //     { title:"How to post your video", url:"https://vimeo.com/123456789" }
+    //   ]
+    // Works with YouTube, Vimeo, Loom, and direct .mp4 / .webm / .mov files.
+    tiles: [
+      { icon: "megaphone", tone: "aqua",    label: "Module 5",  blurb: "Facebook ads",                         type: "link", url: "" },
+      { icon: "globe",     tone: "ocean",   label: "Module 6",  blurb: "Website, CRM and the Mashore Method",  type: "link", url: "" },
+      { icon: "social",    tone: "emerald", label: "Module 7",  blurb: "YouTube, Instagram and TikTok",        type: "link", url: "" },
+      { icon: "star",      tone: "aqua",    label: "Module 8",  blurb: "Google Business Profile and reviews",  type: "link", url: "" },
+      { icon: "palette",   tone: "ocean",   label: "Module 9",  blurb: "Designing with Canva",                 type: "link", url: "" },
+      { icon: "home",      tone: "emerald", label: "Module 10", blurb: "Marketing your listings",              type: "link", url: "" }
+    ],
+
+    // The small line at the very bottom.
+    footer: "POWERED BY THE MASHORE METHOD"
+  };
+  /* ==================== END OF SETTINGS. Do not edit below. ==================== */
+
+  // Use the first portal box on the page that has not been filled yet, so the
+  // block can be pasted more than once on a page (e.g. a desktop and a mobile copy).
+  var root = document.querySelector('[id="kmc-hub"]:not([data-kmc-ready])');
+  if (!root) { return; }
+  root.setAttribute("data-kmc-ready", "1");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Only web addresses starting with http:// or https:// are allowed.
+  function safeUrl(u) {
+    u = String(u == null ? "" : u).trim();
+    return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : "";
+  }
+
+  var ICONS = {
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    script:   '<path d="M6 3h8.5L19 7.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12.5h8M8 16h8M8 9h3"/>',
+    upload:   '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/>',
+    play:     '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+    link:     '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+    book:     '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8.5 7.5H16"/>',
+    chat:     '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/>',
+    star:     '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+    folder:   '<path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2.5 3H18.5A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/>',
+    check:    '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+    megaphone:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+    social:   '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M12 13.2s-2.6-1.6-2.6-3.4a1.4 1.4 0 0 1 2.6-.8 1.4 1.4 0 0 1 2.6.8c0 1.8-2.6 3.4-2.6 3.4z"/>',
+    palette:  '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.9.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
+    home:     '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+    globe:    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    film:     '<path d="M4 9.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 9.5l-.6-3a1.5 1.5 0 0 1 1.2-1.8l12.7-2.4a1.5 1.5 0 0 1 1.8 1.2l.5 2.6z"/><path d="M8.5 4.6l2.2 3.4M13.5 3.7l2.2 3.4"/>'
+  };
+  function icon(name) {
+    var p = ICONS.hasOwnProperty(name) ? ICONS[name] : ICONS.link;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>';
+  }
+
+  // Turn a pasted video address into something we can show.
+  // Returns { kind: "iframe"|"video", src } or null.
+  function videoInfo(url) {
+    var u = safeUrl(url), m;
+    if (!u) { return null; }
+    m = u.match(/^https?:\/\/(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/)([\w-]{11})/i) ||
+        u.match(/^https?:\/\/youtu\.be\/([\w-]{11})/i);
+    if (m) { return { kind: "iframe", src: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0" }; }
+    // Vimeo, including unlisted links that carry a private hash: vimeo.com/ID/HASH
+    m = u.match(/^https?:\/\/(?:www\.)?vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/i);
+    if (m) { return { kind: "iframe", src: "https://player.vimeo.com/video/" + m[1] + "?autoplay=1" + (m[2] ? "&h=" + m[2] : "") }; }
+    // Loom: the video id is the 32-character code at the end, even when the title is in the link.
+    m = u.match(/^https?:\/\/(?:www\.)?loom\.com\/(?:share|embed)\/(?:[\w-]*-)?([0-9a-f]{32})/i) ||
+        u.match(/^https?:\/\/(?:www\.)?loom\.com\/(?:share|embed)\/([\w]+)/i);
+    if (m) { return { kind: "iframe", src: "https://www.loom.com/embed/" + m[1] }; }
+    if (/\.(mp4|webm|mov)(?:[?#].*)?$/i.test(u)) { return { kind: "video", src: u }; }
+    return { kind: "iframe", src: u };
+  }
+
+  var inFrame = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  function tell(msg) { try { window.parent.postMessage(msg, "*"); } catch (e) {} }
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // Work out which tiles to show.
+  function validVideos(t) {
+    var out = [], i, v;
+    var list = (t && t.videos) || [];
+    for (i = 0; i < list.length; i++) {
+      v = list[i];
+      if (v && safeUrl(v.url)) { out.push({ title: String(v.title || "Video " + (out.length + 1)), url: safeUrl(v.url) }); }
+    }
+    return out;
+  }
+  // Voomly: pull the video id out of a share link like https://share.voomly.com/v/ID
+  function voomlyId(t) {
+    var m = safeUrl(t.url).match(/^https:\/\/(?:share|app)\.voomly\.com\/v\/([\w-]+)/i);
+    return m ? m[1] : "";
+  }
+  var VOOMLY_SRC = "https://embed.voomly.com/embed/embed-build.js";
+  function startVoomly() {
+    // First time: load Voomly's script; it starts every player already on the page.
+    // Later times: the script is already here, so ask it to start the new player.
+    if (window.attachVoomlyPlayers) { try { window.attachVoomlyPlayers(); } catch (e) {} return; }
+    if (document.querySelector('script[src="' + VOOMLY_SRC + '"]')) { return; }
+    var s = document.createElement("script");
+    s.src = VOOMLY_SRC; s.async = true;
+    document.body.appendChild(s);
+  }
+
+  function hasLink(t) {
+    if (t.type === "videos") { return validVideos(t).length > 0; }
+    if (t.type === "voomly") { return !!voomlyId(t); }
+    return !!safeUrl(t.url);
+  }
+
+  var shown = [];
+  (PORTAL.tiles || []).forEach(function (t) {
+    if (!t) { return; }
+    var ok = hasLink(t);
+    if (ok || PORTAL.setupMode) { shown.push({ t: t, ok: ok }); }
+  });
+
+  // Build the page.
+  var html = '<div class="kmc-head">' +
+    '<span class="kmc-orb o1" aria-hidden="true"></span><span class="kmc-orb o2" aria-hidden="true"></span><span class="kmc-orb o3" aria-hidden="true"></span>' +
+    (PORTAL.monument ? '<span class="kmc-mono" aria-hidden="true">' + esc(PORTAL.monument) + '</span>' : '') +
+    '<p class="kmc-eyebrow">' + esc(PORTAL.eyebrow) + '</p>' +
+    '<h2 class="kmc-title">' + esc(PORTAL.titleBefore) + '<em>' + esc(PORTAL.titleAccent) + '</em>' + esc(PORTAL.titleAfter) + '</h2>' +
+    '<p class="kmc-sub">' + esc(PORTAL.subtitle) + '</p></div>';
+
+  if (!shown.length) {
+    html += '<p class="kmc-empty">Your portal links are on the way. Check back soon.</p>';
+  } else {
+    html += '<div class="kmc-grid">';
+    shown.forEach(function (s, i) {
+      var t = s.t;
+      var inner = '<span class="kmc-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmc-icon">' + icon(t.icon) + '</span>' +
+        '<span class="kmc-label">' + esc(t.label) + '</span>' +
+        (t.blurb ? '<span class="kmc-blurb">' + esc(t.blurb) + '</span>' : '');
+      var CUE_OUT = '<span class="kmc-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></span>';
+      var CUE_DOWN = '<span class="kmc-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/></svg></span>';
+      var d = ' style="--d:' + i + '"' + (/^(aqua|ocean|emerald)$/.test(t.tone || "") ? ' data-tone="' + t.tone + '"' : '');
+      if (!s.ok) {
+        html += '<button type="button" class="kmc-tile is-needed" data-i="' + i + '"' + d + ' disabled aria-disabled="true" title="Link needed - add the link in the settings">' +
+          inner + '<span class="kmc-chip">Link needed</span></button>';
+      } else if (t.type === "link" && !t.notice) {
+        var sameTab = PORTAL.linkTarget === "_top";
+        if (sameTab) { CUE_OUT = '<span class="kmc-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'; }
+        html += '<a class="kmc-tile" data-i="' + i + '"' + d + ' href="' + esc(safeUrl(t.url)) + '"' +
+          (sameTab ? ' target="_top"' : ' target="_blank" rel="noopener"') + '>' + inner +
+          (sameTab ? '' : '<span class="kmc-sr"> (opens in a new tab)</span>') + '</a>';
+      } else {
+        html += '<button type="button" class="kmc-tile" data-i="' + i + '"' + d + ' aria-expanded="false">' + inner + CUE_DOWN + '</button>';
+      }
+    });
+    html += '</div>';
+  }
+  if (PORTAL.footer) { html += '<p class="kmc-foot">' + esc(PORTAL.footer) + '</p>'; }
+  root.innerHTML = html;
+
+  var grid = root.querySelector(".kmc-grid");
+  if (!grid) { return; }
+  var tileEls = Array.prototype.slice.call(grid.querySelectorAll(".kmc-tile"));
+
+  // 3D tilt: the card leans toward the pointer and the icon floats the other way.
+  // Mouse/trackpad only (phones keep it still), and off for people who prefer less motion.
+  if (!reduceMotion && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    tileEls.forEach(function (el) {
+      if (el.tagName !== "A") { return; }
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+        el.style.setProperty("--ry", (x * 12).toFixed(2) + "deg");
+        el.style.setProperty("--px", (x * 10).toFixed(1) + "px");
+        el.style.setProperty("--py", (y * 10).toFixed(1) + "px");
+        el.style.setProperty("--gx", Math.round((x + 0.5) * 100) + "%");
+        el.style.setProperty("--gy", Math.round((y + 0.5) * 100) + "%");
+      });
+      el.addEventListener("pointerleave", function () {
+        ["--rx", "--ry", "--px", "--py"].forEach(function (k) { el.style.removeProperty(k); });
+      });
+    });
+  }
+
+  var PANEL_ID = "kmc-hub-panel-" + Math.random().toString(36).slice(2, 8);
+  var current = null;   // { tile, panel }
+  var closeTimer = null;
+
+  // Below this width (in pixels) the calendar uses its own phone layout instead of shrinking.
+  var PHONE_FIT_MIN = 560;
+
+  function buildBody(t) {
+    var body = document.createElement("div");
+    body.className = "kmc-panel-body";
+    var url = safeUrl(t.url);
+    if (t.type === "calendar") {
+      // Draw the calendar at full desktop width, then shrink it to fit the
+      // dropdown, so Monday to Friday always sit on one line.
+      body.className += " is-calendar";
+      var dw = parseFloat(t.designWidth) > 0 ? parseFloat(t.designWidth) : 1180;
+      var dh = parseFloat(t.designHeight) > 0 ? parseFloat(t.designHeight) : 700;
+      body.innerHTML = '<div class="kmc-fit"><iframe class="kmc-fit-frame" src="' + esc(url) + '" title="' + esc(t.label) + '"></iframe></div>';
+      var box = body.querySelector(".kmc-fit"), fr = body.querySelector("iframe");
+      var fit = function () {
+        var w = box.clientWidth;
+        if (!w) { return; }
+        if (w < PHONE_FIT_MIN) {
+          // Phone: shrinking a full week this small makes it unreadable, so let
+          // the calendar use its own phone layout instead.
+          box.style.height = ""; fr.style.width = "100%"; fr.style.height = "1100px"; fr.style.transform = "none";
+          return;
+        }
+        var s = Math.min(1, w / dw);
+        fr.style.width = dw + "px"; fr.style.height = dh + "px";
+        fr.style.transform = "scale(" + s + ")";
+        box.style.height = Math.ceil(dh * s) + "px";
+      };
+      if (window.ResizeObserver) { new ResizeObserver(fit).observe(box); } else { window.addEventListener("resize", fit); }
+      setTimeout(fit, 0);
+    } else if (t.type === "embed") {
+      body.innerHTML = '<div class="kmc-toolbar"><a class="kmc-btn" href="' + esc(url) + '" target="_blank" rel="noopener">Open full screen</a></div>' +
+        '<iframe class="kmc-frame is-embed" src="' + esc(url) + '" title="' + esc(t.label) + '"></iframe>';
+    } else if (t.type === "voomly") {
+      var vid = voomlyId(t);
+      var ratio = parseFloat(t.ratio) > 0 ? parseFloat(t.ratio) : 16 / 9;
+      body.innerHTML = '<div class="kmc-toolbar"><a class="kmc-btn" href="' + esc(url) + '" target="_blank" rel="noopener">Open full screen</a></div>' +
+        '<div class="voomly-embed kmc-voomly" data-id="' + esc(vid) + '" data-ratio="' + ratio + '" data-type="v" data-skin-color="#008EFF" data-shadow=""' +
+        ' style="width:100%;aspect-ratio:' + ratio + ' / 1;background:linear-gradient(45deg,#8e96a4 0%,#c9d0de 100%);border-radius:10px;"></div>';
+    } else if (t.type === "link" && t.notice) {
+      // A message to read first, then one button that opens the link in a new tab.
+      var n = t.notice, nh = '<div class="kmc-notice">';
+      if (n.kicker) { nh += '<p class="kmc-notice-kicker">' + esc(n.kicker) + '</p>'; }
+      if (n.title) { nh += '<p class="kmc-notice-title">' + esc(n.title) + '</p>'; }
+      if (n.intro) { nh += '<p class="kmc-notice-intro">' + esc(n.intro) + '</p>'; }
+      if (n.listTitle) { nh += '<p class="kmc-notice-list-title">' + esc(n.listTitle) + '</p>'; }
+      var items = (n.items || []).filter(function (x) { return x; });
+      if (items.length) {
+        nh += '<ul class="kmc-checks">';
+        items.forEach(function (line) {
+          // A leading emoji (anything before the first space with no letters or numbers) becomes the bullet.
+          var m = String(line).match(/^(\S+)\s+([\s\S]+)$/);
+          if (m && !/[A-Za-z0-9]/.test(m[1])) {
+            nh += '<li><span class="kmc-mark" aria-hidden="true">' + esc(m[1]) + '</span><span>' + esc(m[2]) + '</span></li>';
+          } else {
+            nh += '<li><span class="kmc-mark" aria-hidden="true">&#8226;</span><span>' + esc(line) + '</span></li>';
+          }
+        });
+        nh += '</ul>';
+      }
+      if (n.outro) { nh += '<p class="kmc-notice-outro">' + esc(n.outro) + '</p>'; }
+      nh += '<div class="kmc-notice-actions"><a class="kmc-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+        esc(n.button || "Continue") + '<span class="kmc-sr"> (opens in a new tab)</span></a></div></div>';
+      body.innerHTML = nh;
+    } else if (t.type === "videos") {
+      var vids = validVideos(t);
+      var h = '<ul class="kmc-vlist">';
+      vids.forEach(function (v, i) {
+        h += '<li><button type="button" class="kmc-vitem" data-v="' + i + '">' + icon("play") + '<span>' + esc(v.title) + '</span></button></li>';
+      });
+      h += '</ul><div class="kmc-player" aria-live="polite"></div>';
+      body.innerHTML = h;
+      body.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest(".kmc-vitem") : null;
+        if (!b || !body.contains(b)) { return; }
+        var v = vids[parseInt(b.getAttribute("data-v"), 10)];
+        if (!v) { return; }
+        Array.prototype.forEach.call(body.querySelectorAll(".kmc-vitem"), function (x) { x.classList.remove("is-playing"); });
+        b.classList.add("is-playing");
+        var box = body.querySelector(".kmc-player");
+        box.innerHTML = "";               // removes any old player, which stops it
+        var info = videoInfo(v.url);
+        if (!info) { return; }
+        var wrap = document.createElement("div");
+        wrap.className = "kmc-player-box";
+        var el;
+        if (info.kind === "video") {
+          el = document.createElement("video");
+          el.controls = true; el.setAttribute("playsinline", ""); el.autoplay = true;
+          el.src = info.src;
+        } else {
+          el = document.createElement("iframe");
+          el.src = info.src; el.title = v.title;
+          el.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
+          el.setAttribute("allowfullscreen", "");
+          el.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        }
+        wrap.appendChild(el);
+        box.appendChild(wrap);
+      });
+    }
+    return body;
+  }
+
+  // Put the panel right after the last tile in the clicked tile's row.
+  // Only move it when the row actually changed: moving an iframe reloads it,
+  // which would wipe a half-filled booking form or restart a video.
+  function place(tile, panel) {
+    var top = tile.offsetTop, last = tileEls.indexOf(tile), i;
+    for (i = last + 1; i < tileEls.length; i++) {
+      if (Math.abs(tileEls[i].offsetTop - top) < 3) { last = i; } else { break; }
+    }
+    var before = tileEls[last + 1] || null;
+    if (panel.parentNode !== grid || panel.nextSibling !== before) {
+      grid.insertBefore(panel, before);
+    }
+    var caret = panel.querySelector(".kmc-caret");
+    if (caret) { caret.style.left = (tile.offsetLeft + tile.offsetWidth / 2) + "px"; }
+  }
+
+  function removePanel(c) {
+    if (c.panel.parentNode) { c.panel.parentNode.removeChild(c.panel); }
+    c.tile.removeAttribute("aria-controls");
+  }
+
+  function closePanel(returnFocus) {
+    if (!current) { return; }
+    var c = current; current = null;
+    c.tile.classList.remove("is-open");
+    c.tile.setAttribute("aria-expanded", "false");
+    c.panel.classList.remove("is-open");
+    if (reduceMotion) { removePanel(c); } else {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () { removePanel(c); }, 300);
+    }
+    if (returnFocus) { c.tile.focus(); }
+  }
+
+  function openPanel(tile) {
+    var s = shown[parseInt(tile.getAttribute("data-i"), 10)];
+    if (!s) { return; }
+    if (current) {
+      var prev = current;
+      current = null;
+      clearTimeout(closeTimer);
+      prev.tile.classList.remove("is-open");
+      prev.tile.setAttribute("aria-expanded", "false");
+      removePanel(prev);
+    } else {
+      // a previous panel may still be fading out; clear it now
+      var old = grid.querySelector(".kmc-panel");
+      if (old) { clearTimeout(closeTimer); old.parentNode.removeChild(old); }
+    }
+    var t = s.t;
+    var panel = document.createElement("div");
+    panel.className = "kmc-panel";
+    panel.id = PANEL_ID;
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", t.label);
+    panel.innerHTML = '<span class="kmc-caret" aria-hidden="true"></span><div class="kmc-panel-clip"><div class="kmc-panel-card">' +
+      '<div class="kmc-panel-head"><h3 class="kmc-panel-title">' + esc(t.label) + '</h3>' +
+      '<button type="button" class="kmc-close" aria-label="Close ' + esc(t.label) + '">&times;</button></div></div></div>';
+    panel.querySelector(".kmc-panel-card").appendChild(buildBody(t));
+    panel.querySelector(".kmc-close").addEventListener("click", function () { closePanel(true); });
+
+    place(tile, panel);
+    if (t.type === "voomly") { startVoomly(); }
+    tile.classList.add("is-open");
+    tile.setAttribute("aria-expanded", "true");
+    tile.setAttribute("aria-controls", PANEL_ID);
+    current = { tile: tile, panel: panel };
+
+    if (reduceMotion) { panel.classList.add("is-open"); } else {
+      void panel.offsetHeight;   // let the browser see the closed state first
+      panel.classList.add("is-open");
+    }
+    setTimeout(function () {
+      if (!current || current.panel !== panel) { return; }
+      var r = panel.getBoundingClientRect();
+      if (inFrame) {
+        // Inside an iframe the frame is as tall as the page, so ask the host page
+        // to bring the dropdown into view instead.
+        tell({ type: "kmc-hub-scroll", top: Math.round(r.top + window.pageYOffset) - 90 });
+        return;
+      }
+      if (r.top < 0 || r.bottom > (window.innerHeight || document.documentElement.clientHeight)) {
+        try { panel.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); }
+        catch (e) { panel.scrollIntoView(); }
+      }
+    }, reduceMotion ? 0 : 300);
+  }
+
+  grid.addEventListener("click", function (e) {
+    var tile = e.target.closest ? e.target.closest(".kmc-tile") : null;
+    if (!tile || !grid.contains(tile) || tile.tagName === "A" || tile.disabled) { return; }
+    if (current && current.tile === tile) { closePanel(false); } else { openPanel(tile); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && current) {
+      e.preventDefault();
+      closePanel(true);
+    }
+  });
+
+  // If the window changes size, keep the panel under the right row.
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (current) { place(current.tile, current.panel); }
+    }, 120);
+  });
+
+  // When this page is shown inside an iframe (the hosted GitHub version), tell the
+  // host page how tall we are, so the iframe grows and shrinks with the dropdowns
+  // instead of cutting them off. The embed snippet in the README listens for this.
+  function reportHeight() {
+    if (!inFrame) { return; }
+    var hgt = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (hgt !== lastHeight) { lastHeight = hgt; tell({ type: "kmc-hub-height", height: hgt }); }
+  }
+  var lastHeight = 0;
+  if (inFrame) {
+    if (window.ResizeObserver) { new ResizeObserver(reportHeight).observe(document.documentElement); }
+    window.addEventListener("load", reportHeight);
+    setInterval(reportHeight, 1000);   // safety net for anything the observer misses
+    reportHeight();
+  }
+})();
+</script>
+<!-- ===== COPY TO HERE ===== -->
+
+</body>
+</html>
