@@ -568,6 +568,10 @@
   box-shadow: inset 0 -3px 5px rgba(0,0,0,.25), 0 2px 0 #B80E5A, 0 3px 0 #8A0A43, 0 0 0 5px rgba(240,24,120,.12), 0 8px 16px -4px rgba(240,24,120,.55);
 }
 #kmc-hub .kmc-grid.is-flow .kmc-or { transform: none; }
+#kmc-hub .kmc-dl { margin-top: 22px; gap: 10px; font-size: 18px; box-shadow: 0 10px 22px -10px rgba(240,24,120,.7); }
+#kmc-hub .kmc-dl svg { width: 20px; height: 20px; display: block; }
+#kmc-hub .kmc-dl:hover { box-shadow: 0 14px 26px -10px rgba(240,24,120,.85); }
+@media (max-width: 600px) { #kmc-hub .kmc-dl { width: 100%; } }
 #kmc-hub .kmc-vitem.is-soon { cursor: default; color: #5a6784; background: #fff; border-style: dashed; }
 #kmc-hub .kmc-vitem.is-soon:hover { border-color: var(--platinum); box-shadow: none; }
 #kmc-hub .kmc-vitem.is-soon svg { color: #8a96b0; }
@@ -578,7 +582,7 @@
 }
 
 #kmc-hub .kmc-steps {
-  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  display: grid; grid-template-columns: var(--steps-cols, minmax(0, 1fr));
   gap: 8px; align-items: stretch;
 }
 #kmc-hub .kmc-stile {
@@ -686,11 +690,16 @@
     monument: "1:M",
 
     // The big title is built from three pieces so the middle word shows in
-    // the fancy style. "Reach " + "Many" + " at Once" = Reach Many at Once
+    // the fancy style. "" + "Facebook" + " Ads" = Facebook Ads
     // Keep the spaces inside the quote marks where they are.
-    titleBefore: "Reach ",
-    titleAccent: "Many",
-    titleAfter: " at Once",
+    titleBefore: "",
+    titleAccent: "Facebook",
+    titleAfter: " Ads",
+
+    // A download button under the title (hidden while url is ""). It opens in a new tab.
+    // The checklist page has its own Print / Save PDF button.
+    // label = the words on the button; url = the link to the file.
+    download: { label: "Get the Advertising Checklist", url: "https://logan-kmc.github.io/KMC-Student-Portals/one-to-many-advertising-checklist.html" },
 
     // The sentence under the title.
     subtitle: "Set up your page, film your videos, then pick how you'll create your ads: by hand, or with Boss. Tap a step to open it.",
@@ -779,10 +788,6 @@
               { title: "Micro Budgeting", voomly: "", ratio: 1.777778 },
               { title: "Traffic Ads",     voomly: "B4vBBJS5R-6KgZARUgE-CorU2ECRvT4VA9VrjdUMM6WBSxkDR", ratio: 1.6 },
               { title: "Lead Ads",        voomly: "JpMolQu-jZCjMn1-mmkfXHsMcogKZDiUW2J4VA51QIE_fz0QM", ratio: 1.6 }
-            ] },
-          { icon: "cycle", tone: "indigo", step: "Step 5 · Week 9 on", label: "The Cycle", blurb: "Your monthly ad rhythm",
-            about: { kicker: "Ongoing: Reach and Engagement, every month", text: "From week 9 on, mix Reach and Engagement ads. Every ad has two ad sets, one for new people and one for retargeting, and every ad has a call to action. Each month, test at least 3 videos and run one Lead or Traffic ad with the winner.", facts: ["$5 a day campaign budget", "Week 9 onward"] }, videos: [
-              { title: "The Cycle", voomly: "", ratio: 1.777778 }
             ] }
         ] },
       { icon: "bolt", tone: "sky", step: "Step 2 · Option B", label: "Create Ads Using Boss", blurb: "Let Boss set up your ads", type: "videos", fork: true,
@@ -913,7 +918,13 @@
     (PORTAL.monument ? '<span class="kmc-mono" aria-hidden="true">' + esc(PORTAL.monument) + '</span>' : '') +
     '<p class="kmc-eyebrow">' + esc(PORTAL.eyebrow) + '</p>' +
     '<h2 class="kmc-title">' + esc(PORTAL.titleBefore) + '<em>' + esc(PORTAL.titleAccent) + '</em>' + esc(PORTAL.titleAfter) + '</h2>' +
-    '<p class="kmc-sub">' + esc(PORTAL.subtitle) + '</p></div>';
+    '<p class="kmc-sub">' + esc(PORTAL.subtitle) + '</p>' +
+    (PORTAL.download && safeUrl(PORTAL.download.url)
+      ? '<a class="kmc-btn kmc-dl" href="' + esc(safeUrl(PORTAL.download.url)) + '" target="_blank" rel="noopener">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v12M7 11l5 5 5-5M4.5 20h15"/></svg>' +
+        esc(PORTAL.download.label || "Download") + '<span class="kmc-sr"> (opens in a new tab)</span></a>'
+      : '') +
+    '</div>';
 
   if (!shown.length) {
     html += '<p class="kmc-empty">Your portal links are on the way. Check back soon.</p>';
@@ -1113,7 +1124,8 @@
     } else if (t.type === "steps") {
       // A dropdown inside the dropdown: a row of step cards; tapping one opens its videos below.
       var steps = (t.steps || []).filter(function (x) { return x && validVideos(x).length; });
-      var sh = '<div class="kmc-steps">';
+      var scols = steps.map(function () { return "minmax(0, 1fr)"; }).join(" auto ");
+      var sh = '<div class="kmc-steps" style="--steps-cols:' + scols + '">';
       steps.forEach(function (st, i) {
         if (i) { sh += '<span class="kmc-sarrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'; }
         sh += '<button type="button" class="kmc-stile" data-s="' + i + '" aria-expanded="false"' +

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advertising Checklist · One-to-Many Marketing</title>
+<meta name="description" content="A step-by-step Meta ad roadmap for any business: Reach, Engagement, Retargeting, then a monthly cycle where every ad also retargets, at least 3 videos get tested and one Traffic or Lead ad runs every month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16232B;
+    --muted: #5B6B73;
+    --line: #D3D8D2;
+    --bg: #F4F6F3;
+    --card: #FFFFFF;
+    --blue: #1FA9E0;
+    --orange: #F7941D;
+    --magenta: #D6006E;
+    --green: #7DC242;
+    --slate: #3E5560;
+    --purple: #6B4FBB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Nunito', system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size: 16px; line-height: 1.5;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  .draft {
+    background: #FFF4E5; border: 1px solid #F7C98B; color: #6B3E00;
+    border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-bottom: 20px;
+  }
+  .draft strong { color: #6B3E00; }
+
+  header h1 { font-size: 34px; font-weight: 900; margin: 0 0 4px; letter-spacing: -0.5px; }
+  header .sub { color: var(--muted); font-weight: 700; margin: 0 0 12px; }
+  header p { margin: 0 0 16px; }
+
+  .progress {
+    position: sticky; top: 0; z-index: 5; background: var(--card);
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(22,35,43,0.06);
+  }
+  .progress .count { font-weight: 800; white-space: nowrap; }
+  .bar { flex: 1; min-width: 140px; height: 10px; background: #E7EBE6; border-radius: 99px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width .25s; }
+  .btns { display: flex; gap: 8px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+    border-radius: 10px; padding: 8px 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  }
+  button:hover { border-color: var(--ink); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  .phase { background: var(--card); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 24px; overflow: hidden; }
+  .phase-head { padding: 20px 20px 14px; border-top: 6px solid var(--accent); }
+  .phase-num { font-weight: 900; color: var(--accent); font-size: 14px; letter-spacing: 1px; }
+  .phase-kicker { text-transform: uppercase; font-weight: 800; font-size: 12px; letter-spacing: 1.2px; color: var(--muted); }
+  .phase-head h2 { margin: 2px 0 8px; font-size: 26px; font-weight: 900; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 14%, white); color: var(--ink); }
+  .phase-head p { margin: 0; }
+  .phase-body { padding: 4px 20px 20px; }
+
+  .note {
+    display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 10px 14px; margin: 12px 0;
+    background: #F4F6F3; font-size: 15px;
+  }
+  .note .ico { font-size: 18px; line-height: 1.3; }
+  .note.warn { background: #FDECF4; }
+  .note.go { background: #EEF7E6; }
+  .note.tip { background: #E8F6FC; }
+  .note ol { margin: 6px 0 0; padding-left: 20px; }
+  .note li { margin: 4px 0; }
+
+  h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 20px 0 6px; font-weight: 900; }
+
+  .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #EEF0EC; }
+  .item:last-child { border-bottom: 0; }
+  .box {
+    flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--line);
+    background: #fff; display: grid; place-items: center; color: #fff; font-weight: 900; padding: 0; font-size: 15px;
+  }
+  .box.on { background: var(--accent); border-color: var(--accent); }
+  .item-main { flex: 1; min-width: 0; }
+  .item-label { font-weight: 700; }
+  .item.done .item-label { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(22,35,43,.35); }
+  .item-sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .week { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); }
+  .item input[type=text] {
+    width: 100%; margin-top: 6px; font: inherit; font-size: 14px; padding: 6px 10px;
+    border: 1px solid var(--line); border-radius: 8px; background: #FBFCFB; color: var(--ink);
+  }
+  .rm { border: 0; background: none; color: var(--muted); font-size: 20px; padding: 0 4px; line-height: 1; }
+  .add { margin-top: 8px; border-style: dashed; color: var(--muted); }
+
+  .gate {
+    margin-top: 16px; border: 2px dashed var(--accent); border-radius: 14px; padding: 4px 14px;
+    background: color-mix(in srgb, var(--accent) 6%, white);
+  }
+  .gate-title { font-weight: 900; margin: 10px 0 0; }
+
+  .ongoing { background: var(--ink); color: #EAF0F2; border-color: var(--ink); }
+  .ongoing .phase-head h2, .ongoing .item-label { color: #EAF0F2; }
+  .ongoing .phase-kicker, .ongoing .item-sub { color: #A9B8BF; }
+  .ongoing .item { border-bottom-color: rgba(255,255,255,.08); }
+  .ongoing .box { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.35); }
+  .ongoing .box.on { background: var(--accent); border-color: var(--accent); }
+  .ongoing .note { background: rgba(255,255,255,.07); }
+  .ongoing h3 { color: #A9B8BF; }
+  .ongoing .chip { background: rgba(255,255,255,.1); color: #EAF0F2; }
+
+  .ref { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 24px; }
+  .ref h2 { margin: 0 0 4px; font-size: 24px; font-weight: 900; }
+  .ref > p { margin: 0 0 12px; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #EEF0EC; vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+  td:first-child { font-weight: 800; }
+  .formula { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #F4F6F3; padding: 1px 6px; border-radius: 6px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; }
+  summary { font-weight: 900; font-size: 18px; cursor: pointer; }
+  details ol { padding-left: 20px; }
+  details li { margin-bottom: 8px; }
+
+  footer { text-align: center; color: var(--muted); font-weight: 700; font-size: 13px; margin-top: 32px; }
+
+  @media (max-width: 560px) {
+    header h1 { font-size: 27px; }
+    .phase-head h2 { font-size: 22px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .progress .btns, .add, .rm { display: none; }
+    .progress { position: static; box-shadow: none; }
+    .phase, .ref, details { break-inside: avoid-page; }
+    details { display: block; }
+    .ongoing { background: #fff; color: var(--ink); }
+    .ongoing .phase-head h2, .ongoing .item-label { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Advertising Checklist</h1>
+    <p class="sub">Your step-by-step ad roadmap · get known, build trust, stay in front of the people who know you</p>
+    <p>Follow these phases in order. Each one teaches you one new kind of ad, so you learn exactly what it does before you add the next. Type the video or topic name next to each ad to keep track as you go.</p>
+  </header>
+
+  <div class="progress" aria-live="polite">
+    <div class="count" id="count">0 / 0 done</div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <div class="btns">
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+      <button type="button" onclick="resetAll()">Reset</button>
+    </div>
+  </div>
+
+  <main id="phases"></main>
+
+  <section class="ref">
+    <h2>Ad objectives at a glance</h2>
+    <p>Meta uses the objective you pick to decide who sees your ad. Choose it based on the result you want.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Objective</th><th>What it gets you</th><th>When you use it</th></tr></thead>
+      <tbody>
+        <tr><td>Awareness</td><td>More of the right people see you and recognize your name</td><td>Reach ads, your first 8 videos</td></tr>
+        <tr><td>Engagement</td><td>Video views, likes, comments, shares and messages</td><td>Engagement ads, then in the cycle</td></tr>
+        <tr><td>Traffic</td><td>Clicks to your website or funnel</td><td>When you're ready to promote</td></tr>
+        <tr><td>Leads</td><td>Names and contact info, by a form on Facebook or on your funnel</td><td>When you're ready to promote</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="ref">
+    <h2>Numbers at a glance</h2>
+    <p>Every budget and run length in one place.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ad</th><th>Daily budget</th><th>Run for</th><th>Good to know</th></tr></thead>
+      <tbody>
+        <tr><td>Reach</td><td>$5 (never under $3)</td><td>14 days</td><td>Show each person the ad once every 2 days</td></tr>
+        <tr><td>Video Views</td><td>$5</td><td>14 days</td><td>Choose "Maximize ThruPlay views"</td></tr>
+        <tr><td>Post Engagement</td><td>$5</td><td>14 days</td><td>Try a Send Message button</td></tr>
+        <tr><td>Retargeting</td><td>$5</td><td>14 days</td><td>Your audiences only, no interest words</td></tr>
+        <tr><td>Creative test</td><td>$1 to $3</td><td>About 3 days</td><td>At least 3 versions, only one thing different. Every month in the cycle</td></tr>
+        <tr><td>Traffic</td><td>$8 ($6 minimum)</td><td>14 to 30 days</td><td>Learn More button to your site or funnel</td></tr>
+        <tr><td>Lead</td><td>$10 or more</td><td>At least 1 month</td><td>The first 2 weeks are Meta learning, so be patient. One Lead or Traffic ad every month in the cycle</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note"><span class="ico">📌</span><div><strong>Special Ad Category:</strong> leave it off, unless your business ties into one Meta requires: housing, credit or financial services, jobs, or social issues and politics. If it does, turn it on, or Meta may reject the ad. Always make the post first, then run the ad on that existing post (lead ads with a form are the one exception).</div></div>
+  </section>
+
+
+  <footer>Krista Mashore Coaching · One-to-Many Marketing</footer>
+</div>
+
+<script>
+const STORE_KEY = 'kmc-one-to-many-ad-checklist-v1';
+const DEFAULT_COUNTS = { cycle: 1, month: 1, traffic: 1, lead: 1 };
+
+const PHASES = [
+  {
+    key: 'p1', num: '01', kicker: 'Foundation', title: 'Reach Ads', accent: 'var(--blue)',
+    chips: ['Weeks 1–4', '8 ads', '2 per week'],
+    intro: 'Post the 8 educational videos you filmed from your scripts. The goal is simple: the right people see you again and again until they feel they know you. No selling yet.',
+    notes: [
+      ['warn', '⚠️', '<strong>No call to action on these 8 ads.</strong> You want people to watch the video without feeling like they\'re watching an ad.'],
+      ['tip', '👀', 'Each Friday, take a quick look at your stats: which video got the most views? That\'s a clue to what your audience likes.'],
+    ],
+    groups: [
+      { title: 'Reach ads', items: [
+        { id: 'r1', week: 'Week 1', label: 'Reach Ad 1', note: true },
+        { id: 'r2', week: 'Week 1', label: 'Reach Ad 2', note: true },
+        { id: 'r3', week: 'Week 2', label: 'Reach Ad 3', note: true },
+        { id: 'r4', week: 'Week 2', label: 'Reach Ad 4', note: true },
+        { id: 'r5', week: 'Week 3', label: 'Reach Ad 5', note: true },
+        { id: 'r6', week: 'Week 3', label: 'Reach Ad 6', note: true },
+        { id: 'r7', week: 'Week 4', label: 'Reach Ad 7', note: true },
+        { id: 'r8', week: 'Week 4', label: 'Reach Ad 8', note: true },
+      ]},
+    ],
+  },
+  {
+    key: 'p2', num: '02', kicker: 'Build interaction', title: 'Engagement Ads', accent: 'var(--orange)',
+    chips: ['Weeks 5–6', '4 ads', '2 per week'],
+    intro: 'Now that people know you, get them watching longer and interacting with your posts: likes, comments, shares and messages.',
+    notes: [
+      ['tip', '💬', '<strong>Why engagement matters:</strong> every view, like and comment tells Meta people enjoy your content, which helps your future ads cost less. It also grows the group of people you\'ll retarget next.'],
+      ['go', '📣', 'Start adding a <strong>call to action</strong> to every ad from here forward.'],
+      ['go', '🎬', '<strong>Start filming more videos now.</strong> Use your scripts, or create your own: tips, how-tos, answers to common questions, behind the scenes, or client stories. These videos can ask viewers to do something.'],
+    ],
+    groups: [
+      { title: 'Week 5 · Video Views', items: [
+        { id: 'vv1', week: 'Week 5', label: 'Video View Ad 1', note: true },
+        { id: 'vv2', week: 'Week 5', label: 'Video View Ad 2', note: true },
+      ]},
+      { title: 'Week 6 · Post Engagement', items: [
+        { id: 'pe1', week: 'Week 6', label: 'Post Engagement Ad 1', note: true },
+        { id: 'pe2', week: 'Week 6', label: 'Post Engagement Ad 2', note: true },
+      ]},
+    ],
+  },
+  {
+    key: 'p3', num: '03', kicker: 'Re-engage', title: 'Retargeting Ads', accent: 'var(--magenta)',
+    chips: ['Weeks 7–8', '4 ads', '2 per week'],
+    intro: 'Show your videos again to the people who already watched or engaged. This phase is short on purpose: it shows you what retargeting does, because from here on every ad you run will use it.',
+    notes: [
+      ['warn', '🎯', 'Don\'t add interest words to a retargeting ad. Your audience is already the right people, and interest words only make it smaller.'],
+    ],
+    groups: [
+      { title: 'First, create your audiences', items: [
+        { id: 'a1', label: 'Audiences created', sub: 'People who watched your videos, people who engaged with your Facebook page, and people who engaged with your Instagram. They include everyone who already watched, back to your first Reach ad.' },
+      ]},
+      { title: 'Retargeting ads', items: [
+        { id: 'rt1', week: 'Week 7', label: 'Retargeting Ad 1', note: true },
+        { id: 'rt2', week: 'Week 7', label: 'Retargeting Ad 2', note: true },
+        { id: 'rt3', week: 'Week 8', label: 'Retargeting Ad 3', note: true },
+        { id: 'rt4', week: 'Week 8', label: 'Retargeting Ad 4', note: true },
+      ]},
+    ],
+  },
+  {
+    key: 'p5', num: '04', kicker: 'Set up once before your first cycle month, then use every month', title: 'Ready to Promote: Traffic & Lead Ads', accent: 'var(--purple)',
+    chips: ['One Lead or Traffic ad every month', 'Test at least 3 videos first'],
+    intro: 'Traffic ads send people to your website or funnel. Lead ads collect their name and contact info. These come after Engagement and Retargeting, once people already know and trust you. In the cycle, you run one every month.',
+    notes: [
+      ['tip', '🎯', '<strong>Different videos for these ads.</strong> Not educational. Short, quick and to the point: give them the value up front, then tell them exactly why to click the button or fill out the form.'],
+      ['go', '👥', '<strong>Two ad sets is the normal setup here too:</strong> one for new people, one for retargeting. Leads from the retargeting ad set usually cost less, because those people already know you. If two ad sets is too much, one is fine.'],
+      ['tip', '💡', 'Not sure which to run? Traffic is usually cheaper. If people click but don\'t fill out your form, switch to a Lead ad.'],
+    ],
+    groups: [
+      { title: 'Before your first Traffic or Lead ad', items: [
+        { id: 'pr1', label: 'Meta pixel installed on my funnel or website and tested', sub: 'Only needed if you send people to your own page. Fill out the form yourself, then check it showed up about 30 minutes later.' },
+        { id: 'pr2', label: 'Follow-up plan ready', sub: 'Leads go into your CRM, you get an alert, and every lead gets a call, a text, or a booked call the same day.' },
+      ]},
+      { title: 'Test before you spend (Micro Budgeting)', items: [
+        { id: 't1', label: 'Made at least 3 short versions of my promo video', sub: 'Same message, only one thing different, like the first few seconds.' },
+        { id: 't2', label: 'Ran them together at $1 to $3 a day for about 3 days', sub: 'Check once a day that they\'re running. Don\'t change anything while they run.' },
+        { id: 't3', label: 'Picked the winner', note: true, placeholder: 'My winning video…', sub: 'The one the most people stopped for and kept watching. That\'s the one you put money behind.' },
+      ]},
+    ],
+    addGroups: [
+      { group: 'traffic', base: 'Traffic Ad', title: 'Traffic ads', text: '$8 a day, 14 to 30 days, Learn More button to your site or funnel.', addLabel: '+ Add another traffic ad' },
+      { group: 'lead', base: 'Lead Ad', title: 'Lead ads', text: '$10 or more a day, at least a month. Use a form right on Facebook (3 questions or fewer; add your privacy policy if you have one) or send people to your funnel. No funnel yet? The Facebook form works great.', addLabel: '+ Add another lead ad' },
+    ],
+  },
+  {
+    key: 'p4', num: '05', kicker: 'Ongoing', title: 'Cycle & Mix', accent: 'var(--green)', dark: true,
+    chips: ['Week 9 onward', 'Every ad = 2 ad sets', 'Every month: test 3 videos + 1 Lead or Traffic ad'],
+    intro: 'You\'ve now tried Reach, Engagement and Retargeting one at a time. From here, cycle through Reach and Engagement ads, and every ad keeps reaching new people while staying in front of the people who already know you. On top of those, every month you also run a micro-budget test of at least 3 videos and one Lead or Traffic ad with the winner, so you always know exactly what to do next.',
+    notes: [
+      ['go', '👥', '<strong>Every ad has two ad sets:</strong> one for <strong>new people</strong>, and one for <strong>retargeting</strong> (your audiences). That\'s how people keep thinking "I see you everywhere."'],
+      ['go', '📣', 'Every ad has a <strong>call to action</strong> now, Reach ads included.'],
+      ['go', '🗓️', '<strong>Your monthly plan.</strong><ol><li><strong>Every week:</strong> keep running your Reach and Engagement ads, each with new people and retargeting. These never stop.</li><li><strong>Plus, week 1:</strong> a micro-budget test of <strong>at least 3 versions</strong> of the video for this month’s Lead or Traffic ad, $1 to $3 a day for about 3 days.</li><li><strong>Plus, week 2 on:</strong> this month’s <strong>Lead or Traffic ad</strong> with the winning video. It runs the rest of the month.</li><li><strong>Week 4:</strong> check how your Lead or Traffic ad did, and film next month’s test videos.</li></ol>The test is extra. It never replaces your Reach and Engagement ads.'],
+      ['warn', '🧰', 'Before your first month, do the one-time setup in step 04 above (follow-up plan, and the Meta pixel if you send people to your own website). No website or funnel? Run a Lead ad with a Facebook form.'],
+      ['tip', '💡', 'If the retargeting ad set is barely spending, give each ad set its own budget, for example $5 for new people and $3 for retargeting.'],
+    ],
+    groups: [
+      { title: 'Habits', items: [
+        { id: 'c1', label: 'Follow the monthly plan', sub: 'Reach and Engagement ads every week. On top of that, every month: a micro-budget test of at least 3 videos, then one Lead or Traffic ad.' },
+        { id: 'c2', label: 'Add my newest videos to my retargeting audience every 2 weeks', sub: 'So the people who watched your latest videos keep seeing you too.' },
+        { id: 'c3', label: 'Keep filming', sub: 'Aim to always have a few new videos ready to go.' },
+      ]},
+    ],
+    addGroups: [
+      { group: 'month', base: 'Month', title: 'My months in the cycle', text: 'Check off a month when you tested at least 3 videos AND ran a Lead or Traffic ad. Write the winning video and the ad you ran.', addLabel: '+ Add another month', placeholder: 'Winning video, and my Lead or Traffic ad…' },
+      { group: 'cycle', base: 'Cycle Ad', title: 'Cycle ads (new people + retargeting)', text: 'Add a row for each ad you run in the cycle.', addLabel: '+ Add another cycle ad' },
+    ],
+  },
+];
+
+let state = { checked: {}, notes: {}, counts: Object.assign({}, DEFAULT_COUNTS) };
+
+function load() {
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    if (saved) {
+      const d = JSON.parse(saved);
+      state.checked = d.checked || {};
+      state.notes = d.notes || {};
+      state.counts = Object.assign({}, DEFAULT_COUNTS, d.counts || {});
+    }
+  } catch (e) {}
+}
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function itemHtml(it, opts) {
+  const on = !!state.checked[it.id];
+  const noteVal = state.notes[it.id] || '';
+  const showNote = it.note || opts.note;
+  return `<div class="item${on ? ' done' : ''}">
+    <button type="button" class="box${on ? ' on' : ''}" aria-pressed="${on}" aria-label="Mark ${esc(it.label)} done" data-toggle="${it.id}">${on ? '✓' : ''}</button>
+    <div class="item-main">
+      ${it.week ? `<div class="week">${esc(it.week)}</div>` : ''}
+      <div class="item-label">${esc(it.label)}</div>
+      ${it.sub ? `<div class="item-sub">${esc(it.sub)}</div>` : ''}
+      ${showNote ? `<input type="text" data-note="${it.id}" value="${esc(noteVal)}" placeholder="${esc(it.placeholder || 'Video or topic name…')}" aria-label="Notes for ${esc(it.label)}">` : ''}
+    </div>
+    ${opts.removable ? `<button type="button" class="rm" data-remove="${opts.group}" aria-label="Remove ${esc(it.label)}">×</button>` : ''}
+  </div>`;
+}
+
+function render() {
+  let html = '';
+  for (const p of PHASES) {
+    html += `<section class="phase${p.dark ? ' ongoing' : ''}" style="--accent:${p.accent}">
+      <div class="phase-head">
+        <div class="phase-num">${p.num}</div>
+        <div class="phase-kicker">${esc(p.kicker)}</div>
+        <h2>${esc(p.title)}</h2>
+        <div class="chips">${p.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>
+        <p>${esc(p.intro)}</p>
+      </div>
+      <div class="phase-body">`;
+    for (const n of (p.notes || [])) html += `<div class="note ${n[0]}"><span class="ico">${n[1]}</span><div>${n[2]}</div></div>`;
+    for (const g of (p.groups || [])) {
+      html += `<h3>${esc(g.title)}</h3>` + g.items.map(it => itemHtml(it, {})).join('');
+    }
+    for (const a of (p.addGroups || [])) {
+      const n = state.counts[a.group] || 1;
+      html += `<h3>${esc(a.title)}</h3><div class="item-sub" style="margin-bottom:4px">${esc(a.text)}</div>`;
+      for (let i = 1; i <= n; i++) {
+        html += itemHtml({ id: a.group + i, label: a.base + ' ' + i, placeholder: a.placeholder }, { note: true, removable: i === n && n > 1, group: a.group });
+      }
+      html += `<button type="button" class="add" data-add="${a.group}">${esc(a.addLabel)}</button>`;
+    }
+    if (p.gate) {
+      html += `<div class="gate"><div class="gate-title">🚦 ${esc(p.gate.title)}</div>${itemHtml(p.gate, {})}</div>`;
+    }
+    html += `</div></section>`;
+  }
+  document.getElementById('phases').innerHTML = html;
+  updateProgress();
+}
+
+function coreIds() {
+  const ids = [];
+  for (const p of PHASES) {
+    for (const g of (p.groups || [])) for (const it of g.items) ids.push(it.id);
+    if (p.gate) ids.push(p.gate.id);
+  }
+  return ids;
+}
+function updateProgress() {
+  const ids = coreIds();
+  const done = ids.filter(id => state.checked[id]).length;
+  document.getElementById('count').textContent = `${done} / ${ids.length} core steps done`;
+  document.getElementById('bar').style.width = (ids.length ? Math.round(done / ids.length * 100) : 0) + '%';
+}
+
+function resetAll() {
+  if (!confirm('Clear every checkmark and note on this checklist?')) return;
+  state = { checked: {}, notes: {}, counts: Object.assign({}, DEFAULT_COUNTS) };
+  save(); render();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-toggle],[data-add],[data-remove]');
+  if (!t) return;
+  if (t.dataset.toggle) { const id = t.dataset.toggle; state.checked[id] = !state.checked[id]; }
+  if (t.dataset.add) { const g = t.dataset.add; state.counts[g] = (state.counts[g] || 1) + 1; }
+  if (t.dataset.remove) {
+    const g = t.dataset.remove; const n = state.counts[g] || 1; const id = g + n;
+    delete state.checked[id]; delete state.notes[id];
+    state.counts[g] = Math.max(1, n - 1);
+  }
+  save(); render();
+});
+document.addEventListener('input', e => {
+  const id = e.target.dataset && e.target.dataset.note;
+  if (!id) return;
+  state.notes[id] = e.target.value; save();
+});
+
+load(); render();
+</script>
+</body>
+</html>
