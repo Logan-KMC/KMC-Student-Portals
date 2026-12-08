@@ -5,7 +5,9 @@ One portal page per program, served by GitHub Pages and embedded in GoHighLevel.
 | Program | Live page | GHL embed code |
 |---|---|---|
 | 37-Day Success Plan | https://logan-kmc.github.io/KMC-Student-Portals/37-day-success-plan.html | `37-day-success-plan-EMBED.html` |
+| Modules 5–10 menu (links to each module portal) | https://logan-kmc.github.io/KMC-Student-Portals/modules-5-10-menu.html | `modules-5-10-menu-EMBED.html` |
 | Module 5: Facebook Ads roadmap | https://logan-kmc.github.io/KMC-Student-Portals/module-5-ad-roadmap.html | `module-5-ad-roadmap-EMBED.html` |
+| One-to-Many Marketing | https://logan-kmc.github.io/KMC-Student-Portals/one-to-many-marketing.html | `one-to-many-marketing-EMBED.html` |
 
 **Full tested GHL recipe (Funnel pages and course lessons, with every code to paste): see `GHL-SETUP.md`.**
 
