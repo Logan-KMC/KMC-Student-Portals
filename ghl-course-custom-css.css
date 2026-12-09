@@ -1,0 +1,622 @@
+/* =====================================================================
+   KMC course theme for GHL (course Custom CSS field)
+   Paste this WHOLE file into the course's Custom CSS field, replacing
+   what's there. It is the "Neue" course theme (from members.marketingclub.ai)
+   plus the KMC portal fixes at the bottom: the lesson box grows to fit the
+   portal, and the left menu is slim (260px).
+   Re-skin for another brand by editing only the :root block below.
+   Sub-modules (GHL .postqueue-subCategory) are styled + collapsible
+   (open/close needs the small sub-module script in the JS field).
+   ===================================================================== */
+
+/* Figtree for all text */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap");
+
+:root {
+  /* Brand (reference: hsl 205 97% 46% → hsl 205 100% 41%) */
+  --amc-brand: #0488e7;
+  --amc-brand-mid: #0283de;
+  --amc-brand-end: #007ad1;
+  --amc-gradient: linear-gradient(to right, var(--amc-brand), var(--amc-brand-end));
+  --amc-gradient-br: linear-gradient(to bottom right, var(--amc-brand), var(--amc-brand-end));
+  --amc-brand-tint: rgba(2, 131, 222, 0.05);
+
+  /* Neutrals */
+  --amc-ink: #25222a; /* foreground */
+  --amc-muted-fg: #6d7378; /* secondary text */
+  --amc-page: #ffffff; /* background */
+  --amc-sidebar: #f7f6f8; /* sidebar background */
+  --amc-sidebar-hover: #eaeef0; /* sidebar hover / active child */
+  --amc-card: #faf9fb; /* card fill */
+  --amc-card-border: #edebef;
+  --amc-border: #e6e3e8;
+  --amc-input: #c7c2cb;
+  --amc-track: #e3e6e8; /* progress track */
+  --amc-outline: rgba(0, 0, 0, 0.1);
+  --amc-badge-outline: rgba(0, 0, 0, 0.05);
+
+  /* Shape */
+  --amc-radius-sm: 7.2px; /* buttons, nav items, inputs */
+  --amc-radius-md: 10.8px; /* icon chips */
+  --amc-radius-lg: 14.4px; /* cards, video */
+  --amc-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  /* Type */
+  --amc-font: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---------- Icons (Lucide, ISC license) ----------------------------- */
+:root {
+  --amc-i-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --amc-i-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='6 3 20 12 6 21 6 3'/%3E%3C/svg%3E");
+  --amc-i-book: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+  --amc-i-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- Base ---------------------------------------------------- */
+.lessonRoot,
+.lessonRoot :is(div, p, span, a, h1, h2, h3, h4, h5, h6, li, td, th, label, strong, em, b, i, button, input, textarea, select) {
+  font-family: var(--amc-font) !important;
+}
+.lessonRoot {
+  background: var(--amc-page) !important;
+  color: var(--amc-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Top bar ------------------------------------------------- */
+.lessonRoot .nav-container {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--amc-border);
+}
+.lessonRoot .nav-container .icon-color,
+.lessonRoot .nav-container .topNavIconColor {
+  color: var(--amc-ink) !important;
+}
+.lessonRoot #search.search-bar {
+  background: #fff !important;
+  box-shadow: none !important;
+  border-radius: var(--amc-radius-sm) !important;
+  --n-border: 1px solid var(--amc-input) !important;
+  --n-border-hover: 1px solid var(--amc-brand) !important;
+  --n-border-focus: 1px solid var(--amc-brand) !important;
+  --n-box-shadow-focus: 0 0 0 2px rgba(4, 136, 231, 0.2) !important;
+}
+.lessonRoot #search .n-input__border {
+  border-color: var(--amc-input) !important;
+  border-radius: var(--amc-radius-sm) !important;
+}
+.lessonRoot #search .n-input__state-border {
+  border-radius: var(--amc-radius-sm) !important;
+}
+.lessonRoot #search input {
+  color: var(--amc-ink) !important;
+}
+
+/* Optional: show a logo in place of the home icon.
+   Upload the logo to GHL Media, paste its URL below, and uncomment.
+.lessonRoot #brandLogo {
+  width: 150px !important; height: 32px !important;
+  background: url("PASTE-LOGO-URL-HERE") left center / contain no-repeat;
+}
+.lessonRoot #brandLogo svg { display: none !important; }
+.lessonRoot .brand-logo-container { width: auto !important; }
+*/
+
+/* ---------- Page title (course name) with gradient icon chip -------- */
+.lessonRoot .breadCrumb__nav {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--amc-ink) !important;
+  font-size: 28.8px !important;
+  font-weight: 700 !important;
+  line-height: 1.33 !important;
+  margin-top: 28px !important;
+  margin-bottom: 16px;
+}
+/* gradient chip */
+.lessonRoot .breadCrumb__nav::before {
+  content: "";
+  flex: 0 0 38.4px;
+  height: 38.4px;
+  border-radius: var(--amc-radius-md);
+  background: var(--amc-gradient-br);
+}
+/* white book icon centered on the chip */
+.lessonRoot .breadCrumb__nav::after {
+  content: "";
+  position: absolute;
+  left: 9.2px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  background: #fff;
+  -webkit-mask: var(--amc-i-book) center / contain no-repeat;
+  mask: var(--amc-i-book) center / contain no-repeat;
+}
+
+/* Course progress bar */
+.lessonRoot .lesson-video-progress {
+  height: 7.2px !important;
+  background: var(--amc-track) !important;
+  border-radius: 9999px !important;
+  overflow: hidden;
+}
+.lessonRoot #progress-completed,
+.lessonRoot .lesson-progress__color {
+  background: var(--amc-gradient) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- Course Content / Live sessions tabs --------------------- */
+#post-details-container .border-b {
+  border-color: var(--amc-border) !important;
+}
+#post-details-container .border-b > div {
+  transition: color 0.15s;
+}
+#post-details-container .border-b p {
+  font-size: 16.8px !important;
+  font-weight: 500 !important;
+}
+#post-details-container .border-b p[class*="004eeb"] {
+  color: var(--amc-ink) !important;
+  font-weight: 600 !important;
+}
+#post-details-container .border-b p[class*="667085"] {
+  color: var(--amc-muted-fg) !important;
+}
+#post-details-container .border-b > div:hover p {
+  color: var(--amc-ink) !important;
+}
+#post-details-container .border-b > div:has(p[class*="004eeb"]) {
+  box-shadow: inset 0 -2px 0 var(--amc-brand);
+}
+#post-details-container .border-b > div:has(p[class*="004eeb"]) svg {
+  color: var(--amc-brand);
+}
+
+/* ---------- Sidebar ------------------------------------------------- */
+.lessonRoot #category-list {
+  background: var(--amc-sidebar) !important;
+  border: 1px solid var(--amc-border) !important;
+  border-radius: var(--amc-radius-lg) !important;
+  padding: 9.6px;
+  overflow: hidden;
+}
+.lessonRoot #category-list .category-contents > .w-11\/12 {
+  display: none !important;
+} /* divider lines */
+
+/* Category = top-level nav item */
+.lessonRoot #category-list .category-title {
+  display: flex !important;
+  align-items: center;
+  gap: 9.6px;
+  margin: 1px 0;
+  padding: 9.6px !important;
+  border-radius: var(--amc-radius-sm);
+  color: var(--amc-ink) !important;
+  font-size: 16.8px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+/* ...but let GHL's own "closed" state hide it */
+.lessonRoot #category-list .category-title.hidden {
+  display: none !important;
+}
+.lessonRoot #category-list .category-title:hover {
+  background: var(--amc-sidebar-hover);
+}
+/* Replace the +/- with a folder icon (left) and chevron (right) */
+.lessonRoot #category-list .category-title > span:first-child {
+  font-size: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 19.2px;
+  width: 19.2px;
+  height: 19.2px;
+  background: currentColor;
+  -webkit-mask: var(--amc-i-folder) center / contain no-repeat;
+  mask: var(--amc-i-folder) center / contain no-repeat;
+}
+.lessonRoot #category-list .category-title::after {
+  content: "";
+  margin-left: auto;
+  flex: 0 0 19.2px;
+  height: 19.2px;
+  background: currentColor;
+  opacity: 0.8;
+  -webkit-mask: var(--amc-i-chevron) center / contain no-repeat;
+  mask: var(--amc-i-chevron) center / contain no-repeat;
+  transition: transform 0.2s;
+}
+.lessonRoot #category-list .category-contents:has(a.postqueue-lesson:not(.hidden)) .category-title::after {
+  transform: rotate(180deg);
+}
+
+/* Category holding the current lesson = active (blue) */
+.lessonRoot #category-list .category-contents:has(.post-highlight) .category-title {
+  background: var(--amc-gradient) !important;
+  color: #fff !important;
+  font-weight: 500 !important;
+}
+
+/* Lessons = indented sub-items with a guide line */
+.lessonRoot #category-list .category-contents > .category-post-list {
+  margin: 2px 0 6px 19.2px;
+  padding-left: 9.6px;
+  border-left: 1px solid var(--amc-border);
+  width: auto !important;
+}
+.lessonRoot #category-list .category-contents:not(:has(a.postqueue-lesson:not(.hidden))) > .category-post-list {
+  margin: 0;
+  border: 0;
+}
+.lessonRoot #category-list a.postqueue-lesson {
+  gap: 9.6px;
+  margin: 1px 0;
+  padding: 9.6px !important;
+  border-radius: var(--amc-radius-sm);
+  background: transparent !important;
+  color: var(--amc-ink) !important;
+  font-size: 15.6px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  transition: background 0.15s;
+}
+.lessonRoot #category-list a.postqueue-lesson.hidden {
+  display: none !important;
+}
+.lessonRoot #category-list a.postqueue-lesson:not(.hidden) {
+  display: flex !important;
+}
+.lessonRoot #category-list a.postqueue-lesson * {
+  color: inherit !important;
+}
+.lessonRoot #category-list a.postqueue-lesson::before {
+  content: "";
+  flex: 0 0 16.8px;
+  height: 16.8px;
+  align-self: flex-start;
+  margin-top: 2px;
+  background: currentColor;
+  -webkit-mask: var(--amc-i-play) center / contain no-repeat;
+  mask: var(--amc-i-play) center / contain no-repeat;
+}
+.lessonRoot #category-list a.postqueue-lesson:hover {
+  background: var(--amc-sidebar-hover) !important;
+}
+.lessonRoot #category-list a.postqueue-lesson.post-highlight {
+  background: var(--amc-sidebar-hover) !important;
+  font-weight: 500 !important;
+}
+/* "No content available!" */
+.lessonRoot #category-list .category-contents > div:not([class]) {
+  color: var(--amc-muted-fg) !important;
+  padding-left: 38px;
+}
+
+/* ---------- Category icons (Lucide) ------------------------------------
+   Icon library: house, calendar, video, trending-up, brain, book-open, gift,
+   qr-code, list-checks, graduation-cap, clipboard-list, users, mail.
+   To change a category's icon, edit the --amc-cat-N lines below.
+   N = the category's position in the sidebar (1 = top). Categories
+   without a line show the folder icon. */
+:root {
+  --amc-icon-house: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/%3E%3Cpath d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E");
+  --amc-icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E");
+  --amc-icon-video: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5'/%3E%3Crect x='2' y='6' width='14' height='12' rx='2'/%3E%3C/svg%3E");
+  --amc-icon-trending-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 7 13.5 15.5 8.5 10.5 2 17'/%3E%3Cpolyline points='16 7 22 7 22 13'/%3E%3C/svg%3E");
+  --amc-icon-brain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z'/%3E%3Cpath d='M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z'/%3E%3Cpath d='M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4'/%3E%3Cpath d='M17.599 6.5a3 3 0 0 0 .399-1.375'/%3E%3Cpath d='M6.003 5.125A3 3 0 0 0 6.401 6.5'/%3E%3Cpath d='M3.477 10.896a4 4 0 0 1 .585-.396'/%3E%3Cpath d='M19.938 10.5a4 4 0 0 1 .585.396'/%3E%3Cpath d='M6 18a4 4 0 0 1-1.967-.516'/%3E%3Cpath d='M19.967 17.484A4 4 0 0 1 18 18'/%3E%3C/svg%3E");
+  --amc-icon-book-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14'/%3E%3Cpath d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E");
+  --amc-icon-gift: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E");
+  --amc-icon-qr-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='5' height='5' x='3' y='3' rx='1'/%3E%3Crect width='5' height='5' x='16' y='3' rx='1'/%3E%3Crect width='5' height='5' x='3' y='16' rx='1'/%3E%3Cpath d='M21 16h-3a2 2 0 0 0-2 2v3'/%3E%3Cpath d='M21 21v.01'/%3E%3Cpath d='M12 7v3a2 2 0 0 1-2 2H7'/%3E%3Cpath d='M3 12h.01'/%3E%3Cpath d='M12 3h.01'/%3E%3Cpath d='M12 16v.01'/%3E%3Cpath d='M16 12h1'/%3E%3Cpath d='M21 12v.01'/%3E%3Cpath d='M12 21v-1'/%3E%3C/svg%3E");
+  --amc-icon-list-checks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 17 2 2 4-4'/%3E%3Cpath d='m3 7 2 2 4-4'/%3E%3Cpath d='M13 6h8'/%3E%3Cpath d='M13 12h8'/%3E%3Cpath d='M13 18h8'/%3E%3C/svg%3E");
+  --amc-icon-graduation-cap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/%3E%3Cpath d='M22 10v6'/%3E%3Cpath d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/%3E%3C/svg%3E");
+  --amc-icon-clipboard-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='M12 11h4'/%3E%3Cpath d='M12 16h4'/%3E%3Cpath d='M8 11h.01'/%3E%3Cpath d='M8 16h.01'/%3E%3C/svg%3E");
+  --amc-icon-users: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+  --amc-icon-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
+
+  /* Category → icon (by position, top to bottom) */
+  --amc-cat-1: var(--amc-icon-house);
+  --amc-cat-2: var(--amc-icon-list-checks);
+  --amc-cat-3: var(--amc-icon-video);
+  --amc-cat-4: var(--amc-icon-graduation-cap);
+}
+.lessonRoot #category-list .category-contents:nth-child(1) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-1, var(--amc-i-folder)); mask-image: var(--amc-cat-1, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(2) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-2, var(--amc-i-folder)); mask-image: var(--amc-cat-2, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(3) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-3, var(--amc-i-folder)); mask-image: var(--amc-cat-3, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(4) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-4, var(--amc-i-folder)); mask-image: var(--amc-cat-4, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(5) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-5, var(--amc-i-folder)); mask-image: var(--amc-cat-5, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(6) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-6, var(--amc-i-folder)); mask-image: var(--amc-cat-6, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(7) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-7, var(--amc-i-folder)); mask-image: var(--amc-cat-7, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(8) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-8, var(--amc-i-folder)); mask-image: var(--amc-cat-8, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(9) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-9, var(--amc-i-folder)); mask-image: var(--amc-cat-9, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(10) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-10, var(--amc-i-folder)); mask-image: var(--amc-cat-10, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(11) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-11, var(--amc-i-folder)); mask-image: var(--amc-cat-11, var(--amc-i-folder)); }
+.lessonRoot #category-list .category-contents:nth-child(12) .category-title > span:first-child { -webkit-mask-image: var(--amc-cat-12, var(--amc-i-folder)); mask-image: var(--amc-cat-12, var(--amc-i-folder)); }
+
+/* ---------- Sub-modules (GHL marks them .postqueue-subCategory) -------
+   Sub-modules have no +/- toggle in GHL, so their first span IS the name.
+   These rules must stay BELOW the sidebar + category-icon rules above. */
+.lessonRoot #category-list .category-contents .category-title.postqueue-subCategory {
+  background: transparent !important;
+  color: var(--amc-ink) !important;
+  font-size: 15.6px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+.lessonRoot #category-list .category-contents .category-title.postqueue-subCategory:hover {
+  background: var(--amc-sidebar-hover) !important;
+}
+/* sub-module holding the current lesson = soft grey (parent stays blue) */
+.lessonRoot #category-list .category-contents:has(.post-highlight) > .category-title.postqueue-subCategory {
+  background: var(--amc-sidebar-hover) !important;
+}
+/* undo the +/- → icon swap so the name shows */
+.lessonRoot #category-list .category-contents .category-title.postqueue-subCategory > span:first-child {
+  font-size: inherit !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+  color: inherit !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+/* small folder icon in front of the sub-module name */
+.lessonRoot #category-list .category-contents .category-title.postqueue-subCategory::before {
+  content: "";
+  flex: 0 0 16.8px;
+  height: 16.8px;
+  background: currentColor;
+  opacity: 0.7;
+  -webkit-mask: var(--amc-i-folder) center / contain no-repeat;
+  mask: var(--amc-i-folder) center / contain no-repeat;
+}
+/* open / closed: the amc-sub-closed class is set by the sub-module script */
+.lessonRoot #category-list .category-contents.amc-sub-closed > .category-post-list {
+  display: none !important;
+}
+.lessonRoot #category-list .category-contents .category-title.postqueue-subCategory::after {
+  transform: rotate(180deg) !important;
+}
+.lessonRoot #category-list .category-contents.amc-sub-closed > .category-title.postqueue-subCategory::after {
+  transform: none !important;
+}
+
+/* ---------- Video ---------------------------------------------------- */
+.lessonRoot .video-post-body-container,
+.lessonRoot .video-player-wrapper,
+.lessonRoot .plyr {
+  border-radius: var(--amc-radius-lg) !important;
+  overflow: hidden;
+}
+.lessonRoot .plyr {
+  --plyr-color-main: var(--amc-brand);
+}
+.lessonRoot .plyr__control--overlaid {
+  background: var(--amc-brand) !important;
+  color: #fff !important;
+  padding: 20px !important;
+  opacity: 0.95;
+}
+
+/* ---------- Lesson buttons ------------------------------------------ */
+.lessonRoot .post-details > .mt-5 {
+  margin-top: 19.2px !important;
+}
+.lessonRoot .post-details > .mt-5 button {
+  border-radius: var(--amc-radius-sm) !important;
+  transition: background 0.15s, border-color 0.15s, filter 0.15s;
+}
+/* Next Lesson = outline button */
+.lessonRoot .post-details button.border-nova-blue-800 {
+  background: transparent !important;
+  border: 1px solid var(--amc-outline) !important;
+}
+.lessonRoot .post-details button.border-nova-blue-800 .navigation-btn {
+  display: inline-block;
+  padding: 7.2px 16px !important;
+  color: var(--amc-ink) !important;
+  font-size: 16.8px !important;
+  font-weight: 500 !important;
+}
+.lessonRoot .post-details button.border-nova-blue-800:hover {
+  background: var(--amc-sidebar-hover) !important;
+}
+/* Mark As Complete = primary button */
+.lessonRoot #post-completion-btn {
+  background: var(--amc-gradient) !important;
+  border: 1px solid var(--amc-brand-end) !important;
+  color: #fff !important;
+  font-size: 16.8px !important;
+  font-weight: 500 !important;
+  padding: 7.2px 16px !important;
+}
+.lessonRoot #post-completion-btn * {
+  color: #fff !important;
+}
+.lessonRoot #post-completion-btn svg {
+  filter: brightness(0) invert(1);
+}
+.lessonRoot #post-completion-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* ---------- Cards: lesson body, instructor, comments ----------------- */
+.lessonRoot .post-body,
+.lessonRoot #instructor-card,
+.lessonRoot .main-section .mt-4 > .w-full.bg-white {
+  position: relative;
+  overflow: hidden;
+  background: var(--amc-card) !important;
+  border: 1px solid var(--amc-card-border) !important;
+  border-radius: var(--amc-radius-lg) !important;
+  box-shadow: var(--amc-shadow) !important;
+}
+/* 4.8px gradient bar across the top of each card */
+.lessonRoot .post-body::before,
+.lessonRoot #instructor-card::before,
+.lessonRoot .main-section .mt-4 > .w-full.bg-white::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.8px;
+  background: var(--amc-gradient);
+}
+.lessonRoot .post-body {
+  padding: 28.8px !important;
+  margin-top: 24px !important;
+}
+.lessonRoot #instructor-card {
+  padding: 28.8px !important;
+}
+.lessonRoot .main-section .mt-4 > .w-full.bg-white {
+  padding: 24px 28.8px 28.8px !important;
+}
+.lessonRoot .main-section .mt-4 > .w-full.bg-white .bg-white {
+  background: transparent !important;
+}
+
+/* Lesson text */
+.lessonRoot #post-description {
+  color: var(--amc-ink) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+.lessonRoot #post-description a {
+  color: var(--amc-brand) !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Normalizes fonts/colors pasted into lessons so every lesson matches.
+   Delete this block if you want each lesson's own formatting to show. */
+.lessonRoot #post-description :is(p, li, span, strong, em, div) {
+  font-family: var(--amc-font) !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+.lessonRoot #post-description :is(p, ul, ol) {
+  margin: 0 0 0.75em !important;
+}
+.lessonRoot #post-description :is(h1, h2, h3, h4) {
+  font-family: var(--amc-font) !important;
+  color: var(--amc-ink) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  margin: 1.1em 0 0.45em !important;
+}
+.lessonRoot #post-description :is(h1, h2, h3, h4):first-child {
+  margin-top: 0 !important;
+}
+.lessonRoot #post-description h1 { font-size: 22px !important; font-weight: 700 !important; }
+.lessonRoot #post-description h2 { font-size: 19px !important; }
+.lessonRoot #post-description h3 { font-size: 17px !important; }
+.lessonRoot #post-description h4 { font-size: 15px !important; }
+
+/* Instructor: heading becomes a small uppercase badge */
+.lessonRoot #instructor-heading {
+  display: inline-flex !important;
+  width: fit-content;
+  justify-content: flex-start !important;
+  padding: 2.4px 12px;
+  border: 1px solid var(--amc-badge-outline);
+  border-radius: var(--amc-radius-sm);
+  background: var(--amc-brand-tint);
+  color: var(--amc-brand-mid) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.lessonRoot #instructor-card > .mt-2 {
+  margin-top: 14px !important;
+}
+.lessonRoot #instructor-name {
+  color: var(--amc-ink) !important;
+  font-size: 19.2px !important;
+  font-weight: 600 !important;
+}
+.lessonRoot #instructor-title {
+  color: var(--amc-muted-fg) !important;
+  font-size: 16.8px !important;
+}
+.lessonRoot #instructor-bio {
+  color: var(--amc-muted-fg) !important;
+}
+
+/* Comments heading */
+.lessonRoot .main-section .mt-4 > .w-full.bg-white > .text-xl {
+  color: var(--amc-ink) !important;
+  text-align: left !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- Mobile + tablet ----------------------------------------- */
+@media (max-width: 767px) {
+  .lessonRoot .breadCrumb__nav {
+    font-size: 24px !important;
+    margin-top: 16px !important;
+  }
+  .lessonRoot .post-body,
+  .lessonRoot #instructor-card {
+    padding: 20px !important;
+  }
+  .lessonRoot #category-list {
+    margin-bottom: 8px;
+  }
+}
+
+/* =====================================================================
+   KMC portal fixes (keep these LAST so they win)
+   ===================================================================== */
+
+/* Let the lesson box grow to fit the portal (GHL locks it at 600px) */
+.lessonRoot .post-description-container {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Slim lesson menu (laptop and desktop only; phones keep GHL's layout).
+   For a different width, change 260px. */
+@media (min-width: 768px) {
+  .lessonRoot .grid.grid-cols-12:has(> #category-list) {
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+  }
+  .lessonRoot .grid.grid-cols-12:has(> #category-list) > * {
+    grid-column: auto !important;
+    min-width: 0 !important;
+  }
+  .lessonRoot #category-list { padding: 6px !important; }
+  .lessonRoot #category-list .category-title {
+    padding: 7px 8px !important; font-size: 14.5px !important; gap: 8px !important; line-height: 20px !important;
+  }
+  .lessonRoot #category-list .category-title.postqueue-subCategory { font-size: 13.5px !important; }
+  .lessonRoot #category-list .category-contents > .category-post-list {
+    margin-left: 14px !important; padding-left: 6px !important;
+  }
+  .lessonRoot #category-list a.postqueue-lesson {
+    padding: 6px 8px !important; font-size: 13.5px !important; gap: 7px !important;
+  }
+  .lessonRoot #category-list a.postqueue-lesson::before {
+    flex-basis: 13px !important; height: 13px !important; margin-top: 3px !important;
+  }
+}

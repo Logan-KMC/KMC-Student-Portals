@@ -71,6 +71,46 @@ Paste this in the course's **Custom CSS** field. It works for every portal; noth
 
 Hiding the menu applies to **every lesson in that course**. Only use the menu part when the course is just the portal. If the course has other lessons students click between, leave the menu part out.
 
+### B2. Slim menu instead of no menu (a course with other lessons)
+
+Tested 2026-12-09 on the Marketing BOSS course (the One-to-Many lesson). **The easy way:** paste all of `ghl-course-custom-css.css` into the course's Custom CSS field, replacing what's there. It is the "Neue" course theme (the AI Marketing Club look: Figtree font, grey sidebar, blue gradient active item, cards with a blue top bar) with the block below already at the end. To keep a different theme, paste just the block below at the **bottom** of the Custom CSS field, instead of section B. (GHL adds `.membership-preview-remote` in front of every selector when it saves; that's normal.) GHL lays the lesson page out as a 12-column grid with the menu (`#category-list`) taking 4 columns. This makes the menu 260px wide, tightens its rows, and gives the rest to the lesson. Phones (under 768px) keep GHL's layout.
+
+```css
+/* KMC: let the lesson box grow to fit the portal (GHL locks it at 600px) */
+.lessonRoot .post-description-container {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* KMC: slim lesson menu (laptop and desktop only) */
+@media (min-width: 768px) {
+  .lessonRoot .grid.grid-cols-12:has(> #category-list) {
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+  }
+  .lessonRoot .grid.grid-cols-12:has(> #category-list) > * {
+    grid-column: auto !important;
+    min-width: 0 !important;
+  }
+  .lessonRoot #category-list { padding: 6px !important; }
+  .lessonRoot #category-list .category-title {
+    padding: 7px 8px !important; font-size: 14.5px !important; gap: 8px !important; line-height: 20px !important;
+  }
+  .lessonRoot #category-list .category-title.postqueue-subCategory { font-size: 13.5px !important; }
+  .lessonRoot #category-list .category-contents > .category-post-list {
+    margin-left: 14px !important; padding-left: 6px !important;
+  }
+  .lessonRoot #category-list a.postqueue-lesson {
+    padding: 6px 8px !important; font-size: 13.5px !important; gap: 7px !important;
+  }
+  .lessonRoot #category-list a.postqueue-lesson::before {
+    flex-basis: 13px !important; height: 13px !important; margin-top: 3px !important;
+  }
+}
+```
+
+For a different width, change `260px`. The course JS (step C) is still needed.
+
 ## C. Course Custom JS field (course lessons only)
 
 Paste the contents of `ghl-course-custom-js.js` in the course's **Custom JS** field, below anything already there. It works for every portal.
