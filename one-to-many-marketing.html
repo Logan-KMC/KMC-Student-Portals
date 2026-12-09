@@ -572,6 +572,27 @@
 #kmc-hub .kmc-dl svg { width: 20px; height: 20px; display: block; }
 #kmc-hub .kmc-dl:hover { box-shadow: 0 14px 26px -10px rgba(240,24,120,.85); }
 @media (max-width: 600px) { #kmc-hub .kmc-dl { width: 100%; } }
+#kmc-hub .kmc-feat {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 28px; align-items: center;
+  margin: 0 0 22px; padding: 24px; border-radius: 18px; background: #fff;
+  border: 1px solid rgba(8,102,255,.25); box-shadow: 0 18px 36px -24px rgba(7,22,52,.45);
+}
+#kmc-hub .kmc-feat-kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px;
+  font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sapphire);
+}
+#kmc-hub .kmc-feat-kicker svg {
+  width: 22px; height: 22px; padding: 5px; border-radius: 50%; color: #fff; display: block;
+  background: linear-gradient(160deg, #5AB0FF 0%, #0866FF 60%, #0B3A8F 100%);
+  box-shadow: 0 0 0 4px rgba(8,102,255,.12);
+}
+#kmc-hub .kmc-feat-title { margin: 0 0 8px; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: var(--onyx); }
+#kmc-hub .kmc-feat-note { margin: 0; font-size: 16px; line-height: 1.55; color: #3b4866; }
+#kmc-hub .kmc-feat-video { min-width: 0; }
+@media (max-width: 760px) {
+  #kmc-hub .kmc-feat { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; }
+  #kmc-hub .kmc-feat-title { font-size: 26px; }
+}
 #kmc-hub .kmc-vitem.is-soon { cursor: default; color: #5a6784; background: #fff; border-style: dashed; }
 #kmc-hub .kmc-vitem.is-soon:hover { border-color: var(--platinum); box-shadow: none; }
 #kmc-hub .kmc-vitem.is-soon svg { color: #8a96b0; }
@@ -701,6 +722,16 @@
     // label = the words on the button; url = the link to the file.
     download: { label: "Get the Advertising Checklist", url: "https://logan-kmc.github.io/KMC-Student-Portals/one-to-many-advertising-checklist.html" },
 
+    // A video shown in the middle of the page, between the title and the steps.
+    // It's always visible (no click needed). Hidden while voomly is "".
+    featured: {
+      kicker: "Watch this first",
+      title:  "Ad Objectives",
+      note:   "The ad objectives we use, and why you run Reach and Engagement ads before Lead ads. Watch it before you open the steps below.",
+      voomly: "CcTfiD5upcW_VNYW3gjZ2O5TVxcYggk_woJLaEPcDFcPUsF9A",
+      ratio:  1.6
+    },
+
     // The sentence under the title.
     subtitle: "Set up your page, film your videos, then pick how you'll create your ads: by hand, or with Boss. Tap a step to open it.",
 
@@ -765,7 +796,7 @@
         ] },
       { icon: "film", tone: "fb", step: "Step 1", label: "How to Film Videos", blurb: "Record videos people watch", type: "videos",
         about: { kicker: "Your content", text: "Your ads are only as good as your videos. Learn how to film short, clear videos you can post and turn into ads.", facts: [] }, videos: [
-          { title: "How to Film Your Videos", voomly: "", ratio: 1.777778 }
+          { title: "How to Film Your Videos", voomly: "Zp1IgV7gnh7O0lnNAosztIjVCkgYgTO9DIx0GTd2AMagFiVsa", ratio: 1.683333 }
         ] },
       { icon: "wrench", tone: "indigo", step: "Step 2 · Option A", label: "Create Ads Manually", blurb: "Build each ad yourself in Ads Manager", type: "steps",
         steps: [
@@ -926,6 +957,21 @@
       : '') +
     '</div>';
 
+  var FEAT = PORTAL.featured;
+  var featOk = FEAT && /^[\w-]{10,}$/.test(String(FEAT.voomly || ""));
+  if (featOk) {
+    var fRatio = parseFloat(FEAT.ratio) > 0 ? parseFloat(FEAT.ratio) : 16 / 9;
+    html += '<section class="kmc-feat" aria-label="' + esc(FEAT.title) + '">' +
+      '<div class="kmc-feat-text">' +
+        (FEAT.kicker ? '<p class="kmc-feat-kicker"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></svg>' + esc(FEAT.kicker) + '</p>' : '') +
+        '<h3 class="kmc-feat-title">' + esc(FEAT.title) + '</h3>' +
+        (FEAT.note ? '<p class="kmc-feat-note">' + esc(FEAT.note) + '</p>' : '') +
+      '</div>' +
+      '<div class="kmc-feat-video"><div class="voomly-embed kmc-voomly" data-id="' + esc(FEAT.voomly) + '" data-ratio="' + fRatio + '" data-type="v" data-skin-color="#008EFF" data-shadow=""' +
+        ' style="width:100%;aspect-ratio:' + fRatio + ' / 1;background:linear-gradient(45deg,#8e96a4 0%,#c9d0de 100%);border-radius:10px;"></div></div>' +
+    '</section>';
+  }
+
   if (!shown.length) {
     html += '<p class="kmc-empty">Your portal links are on the way. Check back soon.</p>';
   } else {
@@ -960,6 +1006,7 @@
   }
   if (PORTAL.footer) { html += '<p class="kmc-foot">' + esc(PORTAL.footer) + '</p>'; }
   root.innerHTML = html;
+  if (featOk) { startVoomly(); }
 
   var grid = root.querySelector(".kmc-grid");
   if (!grid) { return; }

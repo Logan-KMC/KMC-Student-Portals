@@ -57,11 +57,12 @@ This repo holds Krista Mashore Coaching's student portal pages. Each program get
 
 ## One-to-Many portal: open items (as of 2026-12-08)
 
-- 7 manual-ads videos are in (2026-12-08): Reach, Engagement (one video, "How to Run Engagement Ads", replacing the two Module 5 titles), Creating Your Audiences, Retargeting, Pixel, Traffic, Lead. Setup has "Creating a Meta Business Portfolio and Ad Accounts" (replaced the Business Manager and two-factor placeholder). Still placeholders (`voomly: ""`, shown as "Coming soon"): the other 2 Setup videos (business page, posting videos), Film, Running Listing Ads, Micro Budgeting, The Cycle, and Boss.
+- 7 manual-ads videos are in (2026-12-08): Reach, Engagement (one video, "How to Run Engagement Ads", replacing the two Module 5 titles), Creating Your Audiences, Retargeting, Pixel, Traffic, Lead. Setup has "Creating a Meta Business Portfolio and Ad Accounts" (replaced the Business Manager and two-factor placeholder). Film has "How to Film Your Videos" (2026-12-09). Still placeholders (`voomly: ""`, shown as "Coming soon"): the other 2 Setup videos (business page, posting videos), Running Listing Ads, Micro Budgeting, The Cycle, and Boss.
 - **Not for real estate agents (2026-12-08).** One-to-Many is for any business (coaches, consultants, entrepreneurs), matching the generic Start BOSS Ads skill in Authority OS. No listings, housing or "local" wording: Running Listing Ads was removed, and the Reach note says "the right people", not "local people". These are different videos from Module 5: don't reuse Module 5's Voomly ids. Paste each Voomly `data-id` and `data-ratio` as Logan sends them.
-- Video titles and step notes were carried over from Module 5 (Setup, then Reach, Engagement, Retargeting, Traffic & Lead, The Cycle under Create Ads Manually). Boss has one video. Film has one placeholder title: ask Logan for the real titles.
+- Video titles and step notes were carried over from Module 5 (Setup, then Reach, Engagement, Retargeting, Traffic & Lead, The Cycle under Create Ads Manually). Boss has one video. Film has one video.
 - The Boss tile's note ("Boss sets up your ads for you") is a guess at what Boss does: confirm the wording with Logan.
 - 2026-12-08: header title is now "Facebook Ads" (eyebrow still "One-to-Many Marketing"). The Cycle step was removed (Logan asked), so Create Ads Manually has 4 steps. New `download` setting: a pink button under the title (hidden while `url` is "") that opens `one-to-many-advertising-checklist.html` in a new tab. The Meta-skill chat in TeamOS made the ad guide PDFs generic but not this checklist, so it was made generic here.
+- 2026-12-09: new `featured` setting: the "Ad Objectives" Voomly video sits between the header and the step tiles, always visible (text left, video right; stacked on phones). Logan wants it watched first because Reach and Engagement ads come before Lead ads. Hidden while `voomly` is "".
 - Not in GHL yet.
 
 ## Working rules
