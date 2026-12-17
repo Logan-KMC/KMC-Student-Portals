@@ -595,6 +595,17 @@
   overflow: visible !important;
 }
 
+/* Let the lesson menu scroll. GHL gives it a fixed height with a scrollbar,
+   but the theme's "overflow: hidden" above turned the scrollbar off, so the
+   lessons at the bottom were cut off. */
+.lessonRoot #category-list {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--amc-input) transparent;
+}
+
 /* Slim lesson menu (laptop and desktop only; phones keep GHL's layout).
    For a different width, change 260px. */
 @media (min-width: 768px) {

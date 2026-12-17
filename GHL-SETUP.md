@@ -83,6 +83,13 @@ Tested 2026-12-09 on the Marketing BOSS course (the One-to-Many lesson). **The e
   overflow: visible !important;
 }
 
+/* KMC: let the lesson menu scroll (a theme with "overflow: hidden" on it cuts off the bottom lessons) */
+.lessonRoot #category-list {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+}
+
 /* KMC: slim lesson menu (laptop and desktop only) */
 @media (min-width: 768px) {
   .lessonRoot .grid.grid-cols-12:has(> #category-list) {
@@ -110,6 +117,8 @@ Tested 2026-12-09 on the Marketing BOSS course (the One-to-Many lesson). **The e
 ```
 
 For a different width, change `260px`. The course JS (step C) is still needed.
+
+Lesson learned (2026-12-17): GHL gives the menu a fixed height (`md:h-10/12-screen`) and its own scrollbar (`overflow-y-auto`). The Neue theme's `#category-list { overflow: hidden }` beats that class, so lessons below the fold were cut off with no way to scroll. The scroll rule above puts the scrollbar back.
 
 ## C. Course Custom JS field (course lessons only)
 
